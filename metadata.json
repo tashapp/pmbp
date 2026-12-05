@@ -1,0 +1,6 @@
+{
+  "name": "Palm Metric",
+  "description": "Beverage production management, shift logging, visual insights, and instant WhatsApp reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

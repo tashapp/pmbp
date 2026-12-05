@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Palm Metric</string>
+    <string name="brand_subtitle">Beverage Production Suite</string>
+    <string name="brand_subtitle_ar">إدارة إنتاج المشروبات</string>
+    <string name="nav_produce">Produce</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_history">History</string>
+    <string name="label_date">Date</string>
+    <string name="label_staff_name">Staff Name</string>
+    <string name="label_shift">Shift</string>
+    <string name="action_save">Save Shift</string>
+    <string name="action_whatsapp">Send WhatsApp</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_add_item">Add Beverage</string>
+    <string name="cd_palm_logo">Palm Metric company logo</string>
+    <string name="cd_decrease_qty">Decrease quantity by 0.5 liters</string>
+    <string name="cd_increase_qty">Increase quantity by 0.5 liters</string>
+    <string name="cd_delete_item">Delete beverage item</string>
+    <string name="cd_toggle_theme">Toggle dark or light theme</string>
+    <string name="cd_toggle_language">Switch between English and Arabic</string>
+</resources>
