@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#223922" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Palm Metric" />
+  <title>Palm Metric – Beverage Production Suite</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAllBMVEUiMyIRMxERMyIzRCIiRCJEVTNVZkREVUQzRDOqqoiZqoiZmXeIiHd3iGZmd1WImXfMzKq7u6q7u5nu3cz/7szu7szu3bvd3bvdzKrMu5m7qpmIiGYiMxF3d2YzVTNmZlWqqpndzLuqu5lVZlX/7t1EZkSZmYhmd2bu7rvMu6p3d1VVVUTMzLvd3cx3iHf/7ru7u4i7qojXiuTWAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+oMBRAHIOEsmggAAAnpSURBVHja7Z1rY5u4EobB3M01IMCNwYGYdZput93z///ckcAX7EggmRGJu7wfUjuxhR4kjUbSDFWURYsWLVq0aNGXkIolp9h56r9SNCwdC7RYw7QMW4MtkypVMR2stev5gWnYQFdUlTCKnuK1F5i4SKlNoSp+ghBK0yTLN9+e3W1gTafAvcdBpNQsj5wwMGQ2RKH4KbooI5d0S3M36ZrFEaArMo/dYCcR4QoAdTcuisOXKfet0J2rAvPKNxRZo/ojAFFSY4b72+EagLRDjBGkSKcDtAyvvqkBARCEUk5HYgIQhsjd20AACOXVXsZwLhM0oLR27hmBVIAmjfy7bscUgHYEiiNQAUgjuPAjIRgBIJd1Ag1P2QAAKHP+Aq6/GmSjACjdHEyh7ssEQGlsghrUgguADGdPpPHZAJjAWgECqCpHF+oQ4jf+ETgAgHuRoRafAICHwpq7Hw0BYALACUEEAKVPAefENgiAshDOmhYiAAhtwh2XdzwMgHIfcEYTAsDNb/IQjAA0kflZACj7FnDcvTEA5MB1IkEA3I288YuPATR5oKhCUyMgAEoOo2uFEQCsyoaazsQBmsSxJgPkAdR0Jg7Q+QMTAZCjfSLAKAEHQG0CAbxw+UK3SoYJOADSEKb+dwKg74MEHAAoBnIo7gQY7kU8APn+cwHwLbSYqxwegNSD8SfuB0grYwoA1Gx8PwDK1qwqcAFEMOvjCQBsv5gLIAfx6FZTAJh+MRdAFnw+AIropoQLICkhACZ1IazYKCgLXC6A1AMB2E8DyFzaKpMLAMHMxRMB6MOAD8D9EgCItjzkbAGQmWwyAF6bfJjPHmgMYGX+B5eCz4zCWKHpAJRONOM8AAHw0avhAgBa0kAAfOwMa56GM74MAHq69csOHF961kA2VkwIgGR704U4AKDWlCAAKLreaOEBEBrDhcrckocBSK8nJR6Ad47lgK5rmn2UxogdgQFAm2tTOg6QDs7DurazzKDchu6aBKNUFYlIoe/KAgGgw1Xp7ujn8z1jCOu6bQX+IX7f5FnWrxx9Eb2CAqhNMQCKA0JqvzPLsIry7MPxe9OkviIT4Nq3HAWgDWHd3ntVlDFCB5okoAPkQABX89IoQPVh8rbN7fNm6G7WplyA5NLC6ihAfnM3daN0opG+wDBbYAAotrkB0oPedyN0axuPV4OxjwQHkL2cm3UMIDJ7I1g3vXeOgZgwlg9wAH1LOgyQ9Zah+l/hWN85fimQDlBbfABpb0fP8HnuPiInm5Z0gJ6hDoc+F5+ror1U3Fa8sqUDNJW+4gA4b4bpVlhzF56wNrMhAWpLHQeofxzjbewgFjjeqlnHCYAAvanAY0JiY9KFaxse/+1H7B4ECoCcUzNvWf4AHsBqC2A5YjEOvjIHwNlSsADSymhXJ4oZp/eVLBfgbKsZAGlsdW0URGIFp64+CwA6XYcB8NT5Y5q/ESy3Zp8IwgKc/CE6wNGA2p7wNQfO02AB8r+7mcCjAWyCdg/SDoWXIPWLPhNAEqyYZnRTtrFSdpg0gqWmB3YDrCwhazyqsAvoogBk2zaxRvPEl4BDAV7QABULIHE1Yv91X7zFs60+H0BkUwEaFBvt/BWI2h9yU3YDe5AqMEDebTlvb+rf/NyTDlSYgvaffPfnYFAFNEAWqBQz2rQnaapqxOIlJsMxFdAAyKPNA4lrk0S1nfNdvP6HkbAcaIBuXXmTF1LtSKqd7YoboMQZ20KFBqgoAGQNjwHuMEBJPBZfCA7w1OY++f17nbUzmL6PGtHCSFTV2CkINEDn9/YByCYQNqB4AIsCtNkSc7dAF0TTB4isdgYLU+H6V5YymmoAPZGhbH89Bhq8ziQAe+EZbDy+tgO4Y2ocvOzLFUBD9tFx/W3hGaAOucIaVWCAJglIq19agAQnrlRF1IXLYp4oedICBnALpCUZsf6pwydhm2ot2IFS/pwj1RD3Toav7a/6AHgRjAl2Yh1IIFtHNgA5w8cEImswkv1oK9x5Tip4F9oS030CIGtZXTf5r5FFh0AonhTcmeu8uSNA3R5F2lzhT1jJxvEt0UcJWHUDWv/vJOpAPwI4OnGCgpznEkn96pl3BPNCA2TbYws05FiONMAubprhayTZJl77uPbqHTl+1k9gAJ9UusTzQJp021xv/9AB0vZZCnXUPr4B+9vK6q60mt3htRpSzKUnou7lC3EczKpyDmHnCgRr51jKe0T03n60ctaH0CsDs30OxITAG93enYIpznEVbO1oMs7Cb2y9Xbzj8rqHhZBBcPyeYVhE7Qfbv5MPrIjurz4hOI76giy6p6eZqidd3l9ewWWxylF7L4rb+gMlvI0K4DoEoLhqgMtLgMZlXbXt+9okkcCk06uu0+idjlzdi0nP0GF9U9U8p681VvsD/3P8t6fDUf3XB/fgupc37t+k/pbbKQy9Ttuj/I8q/bLEP0dFf7gCcebS/hZCejTR+JfpRaff9X6TUkSMv08A3pLbPyUnZfeqpofbwHujpNi3e/IDx6bIchYA1ALwPStBTMksAA36RUbqgwPoyo/ZAMBXZB1A+cAA7YKmFDvGngAAP4i3sgBmskKdGZ0PQFkAbiWvC70tAFySZoUYYYuPDgBvheR1oXlaQKIVmhVAhjv9ZwLAjwHvwQHQzAAPb0bhAf4QK7QALAD3A5Dt0AXgPwXQAAOQ2I4f801ku2jkCFFQXXTNj/laYHfVAhOv+/t3m2oxaxeyr88HTrocU/bejh5W/vu/+DmY2Ywq+u1xy/hZJe3ssj2jJG9oYZcwAC/KNA2fQx/Pj4ru9awA48dvXd2G/7OL/gHYvADFUMWK9k9d5a6OT9mUswN8PISn9HC7BdDbEUL5yOlz5LSzhZkRwD7wxEJ4JBRDD6vqtXv/ylJV3YRdygZQ7ffxrzbNq0Y++o3jMvK80ZwGoPLVCnEDNOkvkpIuBWA/AYDEpKs2h9/XNL9kzcSTANoszx0XgDcrAGfH7gD4PO9f0sYAFWDFBfDbURROz1viIKYnA/FYoXMLcAPIMKN/KsCOC6D6ugB8LRDzWqHHB0ALgBSAShBAihmlJ+XyuhKrz28BBgBXcoVoCzwwgMSZeM4WmA9g9egt8F8BeBYBKL4gwJdwJaYMYqEWWAAkAIh2oS83DwgDSDihmQagCQJIiNydDYBs8i4AnwnQWiEJY6B+dDO6mQLAvzM3P8ATH8CKd2ux9YV84YdI8ACs6C3AcanfAnujJwBwgpoKIOKN8kUl+OTUkABAE+TUx/2rdpVdkrtyIloOV9cCTxxJYLlPzj3LvJczlsCI0YUUMwiCt2BE5DEJurYf+xgReSBEsQve+kl4/hRttx7JANyWjHz1c7YpK61XIN93dcpdhU28lfkf3c+mQl467KJFixYtWjS3/g8UDONiQAUAcAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wNVQxNTowNzoyMSswMDowMJNJmQYAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDVUMTU6MDc6MjErMDA6MDDiFCG6AAAAAElFTkSuQmCC" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine: #223922;
+      --pine-mid: #2C482C;
+      --pine-light: #395C39;
+      --olive: #4B704B;
+      --cream: #F5E7CA;
+      --brass: #B3945E;
+      --bg: #F7F4EC;
+      --surface: #FFFFFF;
+      --surface-alt: #FBF9F3;
+      --surface-container: #EEEADF;
+      --surface-high: #E4E0D3;
+      --ink: #1A281A;
+      --muted: #616D5C;
+      --border: #E0DDD0;
+      --mint-soft: #E5EDE3;
+      --cream-soft: #F5EEDB;
+      --danger: #B83B2E;
+      --danger-soft: #FCECE9;
+      --success: #2E7D4F;
+      --shadow: 0 6px 24px rgba(34, 57, 34, 0.08);
+      --radius: 18px;
+      --font-ui: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E170E;
+      --surface: #152215;
+      --surface-alt: #1B2B1B;
+      --surface-container: #1B2B1B;
+      --surface-high: #243924;
+      --ink: #F5E7CA;
+      --muted: #A7B3A0;
+      --border: #324D32;
+      --mint-soft: #243924;
+      --cream-soft: #362E1D;
+      --danger: #FF897A;
+      --danger-soft: #531E18;
+      --success: #7BE8A6;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 148px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 16px 12px;
+    }
+
+    .logo-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: #223922;
+      border: 1.5px solid rgba(245, 231, 202, 0.85);
+      padding: 3px;
+      box-shadow: 0 4px 14px rgba(34, 57, 34, 0.18);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .brand-info { flex: 1; min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 7px; }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    [data-theme="light"] .brand-title { color: var(--pine); }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--pine);
+      color: var(--cream);
+    }
+    [data-theme="dark"] .lang-btn.active {
+      background: var(--cream);
+      color: var(--pine);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-container);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Container */
+    .content {
+      padding: 4px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+
+    /* Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #223922 0%, #2C482C 55%, #395C39 100%);
+      border: 1px solid rgba(245, 231, 202, 0.35);
+      color: var(--cream);
+      box-shadow: 0 12px 30px rgba(34, 57, 34, 0.22);
+    }
+    .hero-glow {
+      position: absolute;
+      top: -60px;
+      inset-inline-end: -50px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 231, 202, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-ring-deco {
+      position: absolute;
+      top: -40px;
+      inset-inline-end: -30px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 231, 202, 0.14);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(179, 148, 94, 0.22);
+      border: 1px solid rgba(245, 231, 202, 0.4);
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .hero-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .hero-value {
+      font-family: var(--font-mono);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .hero-unit {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(245, 231, 202, 0.85);
+    }
+
+    .radial-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radial-wrap svg { transform: rotate(-90deg); width: 72px; height: 72px; }
+    .radial-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hero-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      margin: 14px 0 12px;
+    }
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--cream);
+      transition: width 0.35s ease, background 0.3s ease;
+    }
+    .hero-progress-fill.done { background: #7BE8A6; }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-status { font-size: 0.8rem; font-weight: 600; color: rgba(245, 231, 202, 0.88); }
+    .hero-actions { display: flex; gap: 8px; }
+    .hero-chip {
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hero-chip.gold {
+      background: rgba(179, 148, 94, 0.25);
+      border-color: rgba(245, 231, 202, 0.45);
+      color: var(--cream);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .duty-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 440px) { .duty-grid { grid-template-columns: 1fr; } }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="date"], input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      outline: none;
+      min-height: 46px;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--olive); background: var(--surface); }
+
+    .shift-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .shift-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .shift-pill.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--cream);
+    }
+    [data-theme="dark"] .shift-pill.active {
+      background: var(--cream);
+      border-color: var(--cream);
+      color: var(--pine);
+    }
+
+    /* Section Header & Filter Chips */
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .deck-title { font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+    [data-theme="light"] .deck-title { color: var(--pine); }
+    .deck-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .deck-btns { display: flex; align-items: center; gap: 6px; }
+    .btn-tonal {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 44px;
+      background: var(--mint-soft);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    [data-theme="light"] .btn-tonal { color: var(--pine); }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      white-space: nowrap;
+      border-radius: 10px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--cream);
+    }
+    [data-theme="dark"] .filter-chip.active {
+      background: var(--cream);
+      border-color: var(--cream);
+      color: var(--pine);
+    }
+
+    /* Beverage Cards */
+    .items-list { display: flex; flex-direction: column; gap: 11px; }
+    .bev-card {
+      display: flex;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .bev-card.has-qty {
+      background: var(--surface);
+      border: 1.5px solid rgba(179, 148, 94, 0.75);
+      box-shadow: var(--shadow);
+    }
+    .bev-stripe { width: 5px; flex-shrink: 0; }
+    .bev-body {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .bev-top { display: flex; align-items: center; gap: 10px; }
+    .bev-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .bev-meta { flex: 1; min-width: 0; }
+    .bev-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bev-cat { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .del-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0.75;
+    }
+    .del-btn:hover { opacity: 1; background: var(--danger-soft); }
+
+    .bev-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stepper-group { display: flex; align-items: center; gap: 6px; }
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn.dec { background: var(--surface-high); color: var(--ink); }
+    .step-btn.inc { background: var(--pine); color: var(--cream); }
+    [data-theme="dark"] .step-btn.inc { background: var(--cream); color: var(--pine); }
+
+    .qty-pill {
+      min-width: 78px;
+      height: 46px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .bev-card.has-qty .qty-pill { background: var(--mint-soft); }
+    .qty-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .qty-unit { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+
+    .batch-group { display: flex; gap: 5px; }
+    .batch-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(179, 148, 94, 0.45);
+      background: var(--cream-soft);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sticky Conversion Dock + Bottom Nav */
+    .fixed-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+    }
+    .dock-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .conversion-dock {
+      display: flex;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .conversion-dock.hidden { display: none; }
+
+    .cta-save {
+      flex: 0.42;
+      min-height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--mint-soft);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    [data-theme="light"] .cta-save { color: var(--pine); }
+
+    .cta-whatsapp {
+      flex: 0.58;
+      min-height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--pine);
+      color: var(--cream);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    [data-theme="dark"] .cta-whatsapp {
+      background: var(--cream);
+      color: var(--pine);
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .nav-pill {
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .nav-item.active { color: var(--ink); font-weight: 800; }
+    [data-theme="light"] .nav-item.active { color: var(--pine); }
+    .nav-item.active .nav-pill { background: var(--mint-soft); }
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      inset-inline-end: 4px;
+      background: var(--brass);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    /* Insights */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      color: var(--ink);
+    }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .spotlight-card {
+      background: var(--cream-soft);
+      border: 1px solid rgba(179, 148, 94, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .donut-box {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+    .donut-legend { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 8px; }
+    .legend-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .legend-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .legend-val { font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; }
+
+    .report-pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-outline {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* History */
+    .archive-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-pill strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .stat-pill span { font-size: 0.72rem; color: var(--muted); }
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .item-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 23, 14, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-box h3 { font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+    .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pine);
+      color: var(--cream);
+      border: 1px solid rgba(245, 231, 202, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+    }
+    .toast.hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(12px); }
+    .toast-undo {
+      background: rgba(245, 231, 202, 0.2);
+      border: none;
+      color: var(--cream);
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="shell">
+    <header class="topbar">
+      <div class="logo-crest">
+        <img src="data:image/png;base64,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" alt="Palm Metric Logo" />
+      </div>
+      <div class="brand-info">
+        <div class="brand-title-row">
+          <span class="brand-title">Palm Metric</span>
+          <span class="live-dot" title="Active"></span>
+        </div>
+        <div id="brandSubtitle" class="brand-sub">Beverage Production Suite</div>
+      </div>
+
+      <div class="lang-pill" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="langEnBtn" type="button">EN</button>
+        <button class="lang-btn" id="langArBtn" type="button">عربي</button>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: PRODUCE -->
+      <section class="tab-panel active" id="tab-produce">
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-ring-deco"></div>
+          <div class="hero-top">
+            <div>
+              <span class="hero-badge" id="heroBadge">LIVE SHIFT OUTPUT</span>
+              <div class="hero-metric">
+                <span class="hero-value" id="heroTotal">0.0</span>
+                <span class="hero-unit" id="heroUnit">LITERS</span>
+              </div>
+            </div>
+            <div class="radial-wrap">
+              <svg viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"></circle>
+                <circle id="heroCircle" cx="36" cy="36" r="29" fill="none" stroke="#F5E7CA" stroke-width="6" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
+              </svg>
+              <span class="radial-pct" id="heroPct">0%</span>
+            </div>
+          </div>
+
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="heroBar" style="width: 0%;"></div>
+          </div>
+
+          <div class="hero-footer">
+            <span class="hero-status" id="heroStatus">Ready to log production</span>
+            <div class="hero-actions">
+              <button class="hero-chip gold" id="repeatLastBtn" type="button" style="display:none;">↺ <span id="repeatLastLbl">Repeat Last</span></button>
+              <button class="hero-chip" id="editTargetBtn" type="button">⚙ <span id="targetChipLbl">25.0 L</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="duty-grid">
+            <div class="field-box">
+              <label class="field-label" for="dutyDate" id="lblDate">Date</label>
+              <input type="date" id="dutyDate" />
+            </div>
+            <div class="field-box">
+              <label class="field-label" for="staffName" id="lblStaff">Staff</label>
+              <input type="text" id="staffName" placeholder="Staff name" />
+            </div>
+          </div>
+          <div class="field-box">
+            <span class="field-label" id="lblShift">Shift</span>
+            <div class="shift-row">
+              <button class="shift-pill active" id="shiftMorning" type="button" data-shift="Morning">☀️ <span id="lblMorning">Morning</span></button>
+              <button class="shift-pill" id="shiftNight" type="button" data-shift="Night">🌙 <span id="lblNight">Night</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-header">
+          <div>
+            <div class="deck-title" id="deckTitle">Production Deck</div>
+            <div class="deck-sub" id="deckSub">Tap +1L / +2L / +5L for rapid batch entry</div>
+          </div>
+          <div class="deck-btns">
+            <button class="icon-btn" id="resetBtn" type="button" title="Reset" style="color:var(--danger);">↺</button>
+            <button class="btn-tonal" id="addBtn" type="button">+ <span id="addBtnLbl">Add</span></button>
+          </div>
+        </div>
+
+        <div class="chip-scroll" id="categoryChips"></div>
+        <div class="items-list" id="itemsList"></div>
+
+        <div class="field-box">
+          <label class="field-label" for="shiftNotes" id="lblNotes">Shift Note (Optional)</label>
+          <input type="text" id="shiftNotes" placeholder="e.g., Extra cold brew batch for rush hour" />
+        </div>
+      </section>
+
+      <!-- TAB 2: INSIGHTS -->
+      <section class="tab-panel" id="tab-insights">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiTotalLbl">Total Produced</div>
+            <div class="kpi-val" id="kpiTotalVal">0.0 L</div>
+            <div class="kpi-sub" id="kpiTotalSub">0% of goal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiDeltaLbl">vs Last Shift</div>
+            <div class="kpi-val" id="kpiDeltaVal">—</div>
+            <div class="kpi-sub" id="kpiDeltaSub">0 active items</div>
+          </div>
+        </div>
+
+        <div class="spotlight-card" id="topBeverageCard" style="display:none;">
+          <div>
+            <div class="kpi-label" id="topBevLbl">🏆 Top Beverage This Shift</div>
+            <strong id="topBevName" style="font-size:1rem;">—</strong>
+          </div>
+          <strong id="topBevQty" style="font-family:var(--font-mono);font-size:1.2rem;">0.0 L</strong>
+        </div>
+
+        <div class="card">
+          <div class="deck-title" id="chartTitle" style="margin-bottom:14px;">Production Mix Breakdown</div>
+          <div id="chartArea"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="deck-title" id="previewTitle">Live Report Preview</span>
+            <span class="item-tag" id="previewDate"></span>
+          </div>
+          <pre class="report-pre" id="reportPreview"></pre>
+          <div class="btn-row">
+            <button class="btn-outline" id="copyReportBtn" type="button">📋 <span id="copyLbl">Copy</span></button>
+            <button class="btn-outline" id="shareReportBtn" type="button">↗ <span id="shareLbl">Share</span></button>
+          </div>
+          <div class="btn-row">
+            <button class="cta-save" id="insightsSaveBtn" type="button">✓ <span id="insSaveLbl">Save</span></button>
+            <button class="cta-whatsapp" id="insightsWaBtn" type="button">➤ <span id="insWaLbl">Send WhatsApp</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="deck-title" id="archiveTitle">Shift Archive</span>
+            <div style="display:flex;gap:6px;" id="historyHeaderBtns">
+              <button class="btn-outline" id="exportCsvBtn" type="button" style="padding:8px 12px;min-height:38px;">⬇ CSV</button>
+              <button class="icon-btn" id="clearHistoryBtn" type="button" style="color:var(--danger);width:38px;height:38px;">🗑</button>
+            </div>
+          </div>
+          <div class="archive-stats">
+            <div class="stat-pill"><strong id="statShifts">0</strong><span id="statShiftsLbl">Shifts</span></div>
+            <div class="stat-pill"><strong id="statAllTime">0.0L</strong><span id="statAllTimeLbl">All-Time</span></div>
+            <div class="stat-pill"><strong id="statAvg">0.0L</strong><span id="statAvgLbl">Avg/Shift</span></div>
+          </div>
+        </div>
+
+        <input type="text" id="historySearch" placeholder="Search by staff, date, or beverage" />
+        <div class="chip-scroll" id="historyShiftChips"></div>
+        <div class="items-list" id="historyList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fixed Conversion Dock + Bottom Nav -->
+  <div class="fixed-bottom">
+    <div class="dock-inner">
+      <div class="conversion-dock" id="conversionDock">
+        <button class="cta-save" id="saveBtn" type="button">✓ <span id="saveLbl">Save</span></button>
+        <button class="cta-whatsapp" id="waBtn" type="button">➤ <span id="waLbl">WhatsApp • 0.0L</span></button>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="produce" type="button">
+          <span class="nav-pill">☕<span class="nav-badge" id="badgeProduce" style="display:none;">0</span></span>
+          <span id="navProduceLbl">Produce</span>
+        </button>
+        <button class="nav-item" data-tab="insights" type="button">
+          <span class="nav-pill">📊</span>
+          <span id="navInsightsLbl">Insights</span>
+        </button>
+        <button class="nav-item" data-tab="history" type="button">
+          <span class="nav-pill">🕒<span class="nav-badge" id="badgeHistory" style="display:none;">0</span></span>
+          <span id="navHistoryLbl">History</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Add Beverage Modal -->
+  <div class="modal-backdrop hidden" id="addModal">
+    <div class="modal-box">
+      <h3 id="addModalTitle">Add Beverage Item</h3>
+      <input type="text" id="newBevName" placeholder="e.g., Fresh Lemonade" />
+      <div class="chip-scroll" id="newBevCats" style="flex-wrap:wrap;overflow:visible;"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="cancelAddModal" type="button">Cancel</button>
+        <button class="cta-whatsapp" id="confirmAddModal" type="button" style="flex:1;">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Quantity Modal -->
+  <div class="modal-backdrop hidden" id="qtyModal">
+    <div class="modal-box">
+      <h3 id="qtyModalTitle">Edit Quantity</h3>
+      <input type="number" id="exactQtyInput" min="0" step="0.5" />
+      <div class="preset-grid" id="qtyPresets"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="cancelQtyModal" type="button">Cancel</button>
+        <button class="cta-whatsapp" id="confirmQtyModal" type="button" style="flex:1;">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Target Modal -->
+  <div class="modal-backdrop hidden" id="targetModal">
+    <div class="modal-box">
+      <h3 id="targetModalTitle">Shift Production Goal</h3>
+      <input type="number" id="targetInput" min="1" step="1" />
+      <div class="preset-grid" id="targetPresets"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="cancelTargetModal" type="button">Cancel</button>
+        <button class="cta-whatsapp" id="confirmTargetModal" type="button" style="flex:1;">Save Target</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast">
+    <span id="toastMsg"></span>
+    <button class="toast-undo" id="toastUndo" type="button" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "ALL", en: "All", ar: "الكل", color: "#6B7F62", icon: "🍹" },
+      { id: "HOT_COFFEE", en: "Hot Coffee", ar: "قهوة ساخنة", color: "#7D4E32", icon: "☕" },
+      { id: "COLD_COFFEE", en: "Cold Coffee", ar: "قهوة مثلجة", color: "#223922", icon: "🧊" },
+      { id: "SIGNATURE_MILK", en: "Signature Milk", ar: "حليب مميز", color: "#C5A36A", icon: "🥛" },
+      { id: "TEA_REFRESHER", en: "Tea & Coolers", ar: "شاي ومنعشات", color: "#4B704B", icon: "🍃" },
+      { id: "CUSTOM", en: "Custom", ar: "مخصص", color: "#6B7F62", icon: "✨" }
+    ];
+
+    const DEFAULT_ITEMS = [
+      { id: "coffee_hot", name: "Coffee of the Day (Hot)", category: "HOT_COFFEE", qty: 0 },
+      { id: "coffee_cold", name: "Coffee of the Day (Cold)", category: "COLD_COFFEE", qty: 0 },
+      { id: "spanish_milk", name: "Spanish Milk", category: "SIGNATURE_MILK", qty: 0 },
+      { id: "ice_tea", name: "Ice Tea", category: "TEA_REFRESHER", qty: 0 }
+    ];
+
+    const CHART_COLORS = ["#7D4E32", "#223922", "#C5A36A", "#4B704B", "#6B7F62", "#2E7D4F", "#B3945E"];
+
+    let state = {
+      lang: localStorage.getItem("palm_lang") === "ARABIC" ? "ARABIC" : "ENGLISH",
+      theme: localStorage.getItem("palm_theme") === "dark" ? "dark" : "light",
+      shift: localStorage.getItem("palm_shift") === "Night" ? "Night" : "Morning",
+      staff: localStorage.getItem("palm_staff") || "",
+      notes: localStorage.getItem("palm_notes") || "",
+      target: parseFloat(localStorage.getItem("palm_target")) || 25.0,
+      date: new Date().toISOString().slice(0, 10),
+      catFilter: "ALL",
+      historyFilter: "ALL",
+      historySearch: "",
+      activeTab: "produce",
+      items: [],
+      history: [],
+      newCat: "CUSTOM",
+      editingItemId: null,
+      undoFn: null
+    };
+
+    try {
+      const savedItems = localStorage.getItem("palm_items_v2");
+      state.items = savedItems ? JSON.parse(savedItems) : structuredClone(DEFAULT_ITEMS);
+      const savedHist = localStorage.getItem("palm_history_v2");
+      state.history = savedHist ? JSON.parse(savedHist) : [];
+    } catch {
+      state.items = structuredClone(DEFAULT_ITEMS);
+      state.history = [];
+    }
+
+    const t = (en, ar) => (state.lang === "ARABIC" ? ar : en);
+    const round1 = n => Math.round(Math.max(0, Number(n) || 0) * 10) / 10;
+    const fmt = n => round1(n).toFixed(1);
+    const esc = s => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+
+    function persist() {
+      localStorage.setItem("palm_lang", state.lang);
+      localStorage.setItem("palm_theme", state.theme);
+      localStorage.setItem("palm_shift", state.shift);
+      localStorage.setItem("palm_staff", state.staff);
+      localStorage.setItem("palm_notes", state.notes);
+      localStorage.setItem("palm_target", String(state.target));
+      localStorage.setItem("palm_items_v2", JSON.stringify(state.items));
+      localStorage.setItem("palm_history_v2", JSON.stringify(state.history));
+    }
+
+    let toastTimer = null;
+    function showToast(msg, undoCallback = null) {
+      const box = document.getElementById("toast");
+      const msgEl = document.getElementById("toastMsg");
+      const undoBtn = document.getElementById("toastUndo");
+      msgEl.textContent = msg;
+      state.undoFn = undoCallback;
+      if (undoCallback) {
+        undoBtn.style.display = "inline-block";
+        undoBtn.textContent = t("Undo", "تراجع");
+      } else {
+        undoBtn.style.display = "none";
+      }
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), undoCallback ? 4000 : 2400);
+    }
+
+    function applyThemeAndLang() {
+      document.documentElement.lang = state.lang === "ARABIC" ? "ar" : "en";
+      document.documentElement.dir = state.lang === "ARABIC" ? "rtl" : "ltr";
+      document.body.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("langEnBtn").classList.toggle("active", state.lang === "ENGLISH");
+      document.getElementById("langArBtn").classList.toggle("active", state.lang === "ARABIC");
+
+      document.getElementById("brandSubtitle").textContent = t("Beverage Production Suite", "إدارة إنتاج المشروبات");
+      document.getElementById("heroBadge").textContent = t("LIVE SHIFT OUTPUT", "إنتاج الوردية المباشر");
+      document.getElementById("heroUnit").textContent = t("LITERS", "لتر");
+      document.getElementById("repeatLastLbl").textContent = t("Repeat Last", "تكرار السابق");
+      document.getElementById("lblDate").textContent = t("Date", "التاريخ");
+      document.getElementById("lblStaff").textContent = t("Staff", "الموظف");
+      document.getElementById("staffName").placeholder = t("Staff name", "اسم الموظف");
+      document.getElementById("lblShift").textContent = t("Shift", "الوردية");
+      document.getElementById("lblMorning").textContent = t("Morning", "صباحاً");
+      document.getElementById("lblNight").textContent = t("Night", "ليلاً");
+      document.getElementById("deckTitle").textContent = t("Production Deck", "قائمة الإنتاج");
+      document.getElementById("deckSub").textContent = t("Tap +1L / +2L / +5L for rapid batch entry", "استخدم أزرار الدفعات السريعة +1 / +2 / +5 لتر");
+      document.getElementById("addBtnLbl").textContent = t("Add", "إضافة");
+      document.getElementById("lblNotes").textContent = t("Shift Note (Optional)", "ملاحظات الوردية (اختياري)");
+      document.getElementById("shiftNotes").placeholder = t("e.g., Extra cold brew batch for rush hour", "مثال: دفعة إضافية لفترة الذروة");
+      document.getElementById("saveLbl").textContent = t("Save", "حفظ");
+      document.getElementById("navProduceLbl").textContent = t("Produce", "الإنتاج");
+      document.getElementById("navInsightsLbl").textContent = t("Insights", "التقارير");
+      document.getElementById("navHistoryLbl").textContent = t("History", "السجل");
+
+      document.getElementById("kpiTotalLbl").textContent = t("Total Produced", "إجمالي الإنتاج");
+      document.getElementById("kpiDeltaLbl").textContent = t("vs Last Shift", "مقارنة بالسابق");
+      document.getElementById("topBevLbl").textContent = t("🏆 Top Beverage This Shift", "🏆 الأكثر إنتاجاً في الوردية");
+      document.getElementById("chartTitle").textContent = t("Production Mix Breakdown", "توزيع نسب الإنتاج");
+      document.getElementById("previewTitle").textContent = t("Live Report Preview", "معاينة التقرير المباشر");
+      document.getElementById("copyLbl").textContent = t("Copy", "نسخ");
+      document.getElementById("shareLbl").textContent = t("Share", "مشاركة");
+      document.getElementById("insSaveLbl").textContent = t("Save", "حفظ");
+      document.getElementById("insWaLbl").textContent = t("Send WhatsApp", "إرسال واتساب");
+
+      document.getElementById("archiveTitle").textContent = t("Shift Archive", "سجل الورديات");
+      document.getElementById("statShiftsLbl").textContent = t("Shifts", "الورديات");
+      document.getElementById("statAllTimeLbl").textContent = t("All-Time", "الإجمالي");
+      document.getElementById("statAvgLbl").textContent = t("Avg/Shift", "المتوسط");
+      document.getElementById("historySearch").placeholder = t("Search by staff, date, or beverage", "ابحث باسم الموظف أو التاريخ أو المشروب");
+
+      document.getElementById("addModalTitle").textContent = t("Add Beverage Item", "إضافة مشروب جديد");
+      document.getElementById("newBevName").placeholder = t("e.g., Fresh Lemonade", "مثال: عصير ليمون طازج");
+      document.getElementById("cancelAddModal").textContent = t("Cancel", "إلغاء");
+      document.getElementById("confirmAddModal").textContent = t("Add", "إضافة");
+      document.getElementById("cancelQtyModal").textContent = t("Cancel", "إلغاء");
+      document.getElementById("confirmQtyModal").textContent = t("Apply", "تطبيق");
+      document.getElementById("targetModalTitle").textContent = t("Shift Production Goal", "هدف إنتاج الوردية");
+      document.getElementById("cancelTargetModal").textContent = t("Cancel", "إلغاء");
+      document.getElementById("confirmTargetModal").textContent = t("Save Target", "حفظ الهدف");
+    }
+
+    function buildReport(date, staff, shift, target, notes, items) {
+      const active = items.filter(it => it.qty > 0);
+      const total = round1(active.reduce((s, it) => s + it.qty, 0));
+      const pct = target > 0 ? Math.round((total / target) * 100) : 0;
+      const staffStr = (staff || "").trim() || "—";
+
+      if (state.lang === "ARABIC") {
+        const shiftAr = shift === "Night" ? "ليلاً" : "صباحاً";
+        const lines = active.length
+          ? active.map(it => `• ${it.name}: ${fmt(it.qty)} لتر`).join("\n")
+          : "• لا يوجد إنتاج مسجل";
+        const noteBlock = notes.trim() ? `\n📝 *ملاحظات:* ${notes.trim()}\n` : "";
+        return `🌿 *Palm Metric – تقرير إنتاج المشروبات*\n\n📅 التاريخ: ${date}\n👤 الموظف: ${staffStr}\n🕐 الوردية: ${shiftAr}\n🎯 الهدف: ${fmt(target)} لتر (${pct}% متحقق)\n\n📦 *تفاصيل الإنتاج:*\n${lines}\n${noteBlock}\n✅ *الإجمالي: ${fmt(total)} لتر*\n\n_تم الإنشاء بواسطة تطبيق Palm Metric_`;
+      }
+
+      const lines = active.length
+        ? active.map(it => `• ${it.name}: ${fmt(it.qty)} L`).join("\n")
+        : "• No production logged";
+      const noteBlock = notes.trim() ? `\n📝 *Note:* ${notes.trim()}\n` : "";
+      return `🌿 *Palm Metric – Beverage Production Report*\n\n📅 Date: ${date}\n👤 Staff: ${staffStr}\n🕐 Shift: ${shift}\n🎯 Target: ${fmt(target)} L (${pct}% achieved)\n\n📦 *Production Breakdown:*\n${lines}\n${noteBlock}\n✅ *Total: ${fmt(total)} Liters*\n\n_Generated by Palm Metric App_`;
+    }
+
+    function renderAll() {
+      applyThemeAndLang();
+
+      const total = round1(state.items.reduce((s, it) => s + it.qty, 0));
+      const activeCount = state.items.filter(it => it.qty > 0).length;
+      const pct = state.target > 0 ? Math.round((total / state.target) * 100) : 0;
+      const clampedRatio = state.target > 0 ? Math.min(1, total / state.target) : 0;
+      const goalReached = total >= state.target && state.target > 0;
+
+      // Hero
+      document.getElementById("heroTotal").textContent = fmt(total);
+      document.getElementById("heroPct").textContent = `${Math.min(pct, 999)}%`;
+      const circ = 182.2;
+      const circle = document.getElementById("heroCircle");
+      circle.style.strokeDashoffset = String(circ * (1 - clampedRatio));
+      circle.style.stroke = goalReached ? "#7BE8A6" : "#F5E7CA";
+      const bar = document.getElementById("heroBar");
+      bar.style.width = `${clampedRatio * 100}%`;
+      bar.classList.toggle("done", goalReached);
+      document.getElementById("targetChipLbl").textContent = `${fmt(state.target)} L`;
+      document.getElementById("repeatLastBtn").style.display = state.history.length ? "inline-flex" : "none";
+
+      document.getElementById("heroStatus").textContent = goalReached
+        ? t("Goal reached!", "تم تحقيق الهدف!")
+        : total > 0
+          ? t(`${activeCount} active items`, `${activeCount} أصناف نشطة`)
+          : t("Ready to log production", "جاهز لتسجيل الإنتاج");
+
+      // Duty fields
+      document.getElementById("dutyDate").value = state.date;
+      document.getElementById("staffName").value = state.staff;
+      document.getElementById("shiftNotes").value = state.notes;
+      document.getElementById("shiftMorning").classList.toggle("active", state.shift === "Morning");
+      document.getElementById("shiftNight").classList.toggle("active", state.shift === "Night");
+
+      // Badges & Dock
+      document.getElementById("waLbl").textContent = `${t("WhatsApp", "واتساب")} • ${fmt(total)}L`;
+      const bProd = document.getElementById("badgeProduce");
+      bProd.style.display = activeCount > 0 ? "inline-block" : "none";
+      bProd.textContent = String(activeCount);
+      const bHist = document.getElementById("badgeHistory");
+      bHist.style.display = state.history.length > 0 ? "inline-block" : "none";
+      bHist.textContent = String(state.history.length);
+
+      // Category chips
+      const catWrap = document.getElementById("categoryChips");
+      catWrap.innerHTML = "";
+      CATEGORIES.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-chip ${state.catFilter === c.id ? "active" : ""}`;
+        btn.textContent = state.lang === "ARABIC" ? c.ar : c.en;
+        btn.onclick = () => { state.catFilter = c.id; renderAll(); };
+        catWrap.appendChild(btn);
+      });
+
+      // Beverage cards
+      const list = document.getElementById("itemsList");
+      list.innerHTML = "";
+      const visible = state.catFilter === "ALL"
+        ? state.items
+        : state.items.filter(it => it.category === state.catFilter);
+
+      if (visible.length === 0) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">${t("No beverages in this category yet", "لا توجد مشروبات في هذه الفئة بعد")}</div>`;
+      } else {
+        visible.forEach(item => {
+          const cat = CATEGORIES.find(c => c.id === item.category) || CATEGORIES[5];
+          const card = document.createElement("div");
+          card.className = `bev-card ${item.qty > 0 ? "has-qty" : ""}`;
+          card.innerHTML = `
+            <div class="bev-stripe" style="background:${cat.color};"></div>
+            <div class="bev-body">
+              <div class="bev-top">
+                <div class="bev-icon" style="background:${cat.color}22;border:1px solid ${cat.color}44;">${cat.icon}</div>
+                <div class="bev-meta">
+                  <div class="bev-name">${esc(item.name)}</div>
+                  <div class="bev-cat">${state.lang === "ARABIC" ? cat.ar : cat.en}</div>
+                </div>
+                <button class="del-btn" type="button" title="Delete">🗑</button>
+              </div>
+              <div class="bev-controls">
+                <div class="stepper-group">
+                  <button class="step-btn dec" type="button">−</button>
+                  <button class="qty-pill" type="button">
+                    <span class="qty-num">${fmt(item.qty)}</span>
+                    <span class="qty-unit">${t("L", "ل")}</span>
+                  </button>
+                  <button class="step-btn inc" type="button">+</button>
+                </div>
+                <div class="batch-group">
+                  <button class="batch-btn" data-add="1" type="button">+1L</button>
+                  <button class="batch-btn" data-add="2" type="button">+2L</button>
+                  <button class="batch-btn" data-add="5" type="button">+5L</button>
+                </div>
+              </div>
+            </div>`;
+          card.querySelector(".dec").onclick = () => adjustQty(item.id, -0.5);
+          card.querySelector(".inc").onclick = () => adjustQty(item.id, 0.5);
+          card.querySelector(".qty-pill").onclick = () => openQtyModal(item);
+          card.querySelector(".del-btn").onclick = () => deleteItem(item);
+          card.querySelectorAll(".batch-btn").forEach(b => {
+            b.onclick = () => adjustQty(item.id, Number(b.dataset.add));
+          });
+          list.appendChild(card);
+        });
+      }
+
+      // Insights
+      document.getElementById("kpiTotalVal").textContent = `${fmt(total)} L`;
+      document.getElementById("kpiTotalSub").textContent = `${pct}% ${t("of goal", "من الهدف")}`;
+      const latest = state.history[0];
+      const delta = latest ? round1(total - latest.total) : null;
+      const deltaEl = document.getElementById("kpiDeltaVal");
+      if (latest) {
+        const rawDelta = total - latest.total;
+        deltaEl.textContent = `${rawDelta >= 0 ? "+" : "-"}${fmt(Math.abs(rawDelta))} L`;
+        deltaEl.style.color = rawDelta > 0 ? "var(--success)" : rawDelta < 0 ? "var(--danger)" : "var(--ink)";
+      } else {
+        deltaEl.textContent = "—";
+        deltaEl.style.color = "var(--ink)";
+      }
+      document.getElementById("kpiDeltaSub").textContent = `${activeCount} ${t("active items", "أصناف نشطة")}`;
+
+      const topBev = state.items.filter(i => i.qty > 0).sort((a, b) => b.qty - a.qty)[0];
+      const topCard = document.getElementById("topBeverageCard");
+      if (topBev) {
+        topCard.style.display = "flex";
+        document.getElementById("topBevName").textContent = topBev.name;
+        document.getElementById("topBevQty").textContent = `${fmt(topBev.qty)} L`;
+      } else {
+        topCard.style.display = "none";
+      }
+
+      renderDonutChart(total);
+
+      document.getElementById("previewDate").textContent = state.date;
+      document.getElementById("reportPreview").textContent = buildReport(
+        state.date, state.staff, state.shift, state.target, state.notes, state.items
+      );
+
+      // History
+      renderHistory();
+    }
+
+    function renderDonutChart(total) {
+      const area = document.getElementById("chartArea");
+      const active = state.items.filter(i => i.qty > 0);
+      if (!active.length || total <= 0) {
+        area.innerHTML = `<div style="text-align:center;padding:22px 0;color:var(--muted);font-size:0.88rem;">${t("Log beverage liters on Produce tab to see live mix chart", "سجّل كميات المشروبات في تبويب الإنتاج لعرض الرسم البياني")}</div>`;
+        return;
+      }
+
+      const r = 50, c = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = active.map((it, idx) => {
+        const len = (it.qty / total) * c;
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        const seg = `<circle cx="68" cy="68" r="${r}" fill="none" stroke="${color}" stroke-width="20" stroke-dasharray="${Math.max(1, len - 2)} ${c}" stroke-dashoffset="${-offset}" />`;
+        offset += len;
+        return seg;
+      }).join("");
+
+      const legend = active.map((it, idx) => {
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        const pct = Math.round((it.qty / total) * 100);
+        return `<div class="legend-row">
+          <span class="legend-dot" style="background:${color};"></span>
+          <span class="legend-name">${esc(it.name)}</span>
+          <span class="legend-val">${fmt(it.qty)}L (${pct}%)</span>
+        </div>`;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="donut-wrap">
+          <div class="donut-box">
+            <svg width="136" height="136" viewBox="0 0 136 136" style="transform:rotate(-90deg);">
+              <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--surface-high)" stroke-width="20"></circle>
+              ${arcs}
+            </svg>
+            <div class="donut-center">
+              <div style="font-family:var(--font-mono);font-weight:700;font-size:1.15rem;">${fmt(total)}</div>
+              <div style="font-size:0.66rem;color:var(--muted);font-weight:700;">${t("LITERS", "لتر")}</div>
+            </div>
+          </div>
+          <div class="donut-legend">${legend}</div>
+        </div>`;
+    }
+
+    function renderHistory() {
+      const totalAll = state.history.reduce((s, h) => s + h.total, 0);
+      const avg = state.history.length ? totalAll / state.history.length : 0;
+      document.getElementById("statShifts").textContent = String(state.history.length);
+      document.getElementById("statAllTime").textContent = `${fmt(totalAll)}L`;
+      document.getElementById("statAvg").textContent = `${fmt(avg)}L`;
+      document.getElementById("historyHeaderBtns").style.display = state.history.length ? "flex" : "none";
+
+      const chips = document.getElementById("historyShiftChips");
+      chips.innerHTML = "";
+      [
+        { id: "ALL", en: "All", ar: "الكل" },
+        { id: "Morning", en: "Morning", ar: "صباحاً" },
+        { id: "Night", en: "Night", ar: "ليلاً" }
+      ].forEach(opt => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `filter-chip ${state.historyFilter === opt.id ? "active" : ""}`;
+        b.textContent = state.lang === "ARABIC" ? opt.ar : opt.en;
+        b.onclick = () => { state.historyFilter = opt.id; renderHistory(); };
+        chips.appendChild(b);
+      });
+
+      const q = state.historySearch.trim().toLowerCase();
+      const filtered = state.history.filter(log => {
+        const matchShift = state.historyFilter === "ALL" || log.shift === state.historyFilter;
+        const matchQ = !q ||
+          (log.staff || "").toLowerCase().includes(q) ||
+          log.date.toLowerCase().includes(q) ||
+          log.items.some(it => it.name.toLowerCase().includes(q));
+        return matchShift && matchQ;
+      });
+
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:28px;">${
+          state.history.length === 0
+            ? t("No saved shifts yet. Log production and tap Save to build your shift archive.", "لا توجد ورديات محفوظة بعد. سجّل الإنتاج واضغط حفظ لبناء الأرشيف.")
+            : t("No shifts match your current filter.", "لا توجد سجلات مطابقة لبحثك.")
+        }</div>`;
+        return;
+      }
+
+      filtered.forEach(log => {
+        const card = document.createElement("div");
+        card.className = "history-card";
+        const shiftStr = state.lang === "ARABIC" ? (log.shift === "Night" ? "ليلاً" : "صباحاً") : log.shift;
+        const tags = log.items.filter(i => i.qty > 0).map(i => `<span class="item-tag">${esc(i.name)}: ${fmt(i.qty)}L</span>`).join("");
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <strong style="font-size:0.94rem;">${log.shift === "Night" ? "🌙" : "☀️"} ${esc(log.date)} • ${shiftStr}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">${esc(log.staff || "—")}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="font-family:var(--font-mono);font-size:1.15rem;">${fmt(log.total)} L</strong>
+              <button class="del-btn" type="button">🗑</button>
+            </div>
+          </div>
+          <div class="tag-row">${tags}</div>
+          ${log.notes ? `<div style="font-size:0.78rem;color:var(--muted);">📝 ${esc(log.notes)}</div>` : ""}
+          <div class="btn-row" style="margin-top:2px;">
+            <button class="btn-outline dup-btn" type="button">↺ ${t("Load to Counter", "نسخ للعداد")}</button>
+            <button class="btn-outline wa-hist-btn" type="button">➤ ${t("WhatsApp", "واتساب")}</button>
+          </div>`;
+
+        card.querySelector(".del-btn").onclick = () => {
+          const snapshot = structuredClone(state.history);
+          state.history = state.history.filter(h => h.id !== log.id);
+          persist();
+          renderAll();
+          showToast(t(`Deleted ${log.date} record`, `تم حذف سجل ${log.date}`), () => {
+            state.history = snapshot;
+            persist();
+            renderAll();
+          });
+        };
+        card.querySelector(".dup-btn").onclick = () => {
+          applyItemsToCounter(log.items);
+          switchTab("produce");
+          showToast(t(`Copied ${log.date} shift to counter`, `تم نسخ وردية ${log.date} إلى العداد`));
+        };
+        card.querySelector(".wa-hist-btn").onclick = () => {
+          const msg = buildReport(log.date, log.staff, log.shift, log.target || 25, log.notes || "", log.items);
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+        };
+        list.appendChild(card);
+      });
+    }
+
+    function adjustQty(id, delta) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+      it.qty = round1(it.qty + delta);
+      persist();
+      renderAll();
+    }
+
+    function deleteItem(item) {
+      const snapshot = structuredClone(state.items);
+      state.items = state.items.filter(i => i.id !== item.id);
+      persist();
+      renderAll();
+      showToast(t(`Removed ${item.name}`, `تم حذف ${item.name}`), () => {
+        state.items = snapshot;
+        persist();
+        renderAll();
+      });
+    }
+
+    function applyItemsToCounter(sourceItems) {
+      state.items.forEach(it => (it.qty = 0));
+      sourceItems.forEach(src => {
+        const match = state.items.find(i => i.name.toLowerCase() === src.name.toLowerCase());
+        if (match) match.qty = round1(src.qty);
+        else if (src.qty > 0) {
+          state.items.push({ id: "rest_" + Date.now() + Math.random(), name: src.name, category: src.category || "CUSTOM", qty: round1(src.qty) });
+        }
+      });
+      persist();
+      renderAll();
+    }
+
+    function saveShift() {
+      const total = round1(state.items.reduce((s, i) => s + i.qty, 0));
+      if (total <= 0) {
+        showToast(t("Log at least one beverage before saving", "سجّل مشروباً واحداً على الأقل قبل الحفظ"));
+        return;
+      }
+      const top = state.history[0];
+      if (top && top.date === state.date && top.shift === state.shift && round1(top.total) === total && top.staff === state.staff.trim()) {
+        showToast(t("Identical shift record already saved", "تم حفظ سجل مطابق مسبقاً"));
+        return;
+      }
+      state.history.unshift({
+        id: Date.now(),
+        date: state.date,
+        staff: state.staff.trim(),
+        shift: state.shift,
+        total,
+        target: state.target,
+        notes: state.notes.trim(),
+        items: state.items.map(i => ({ name: i.name, category: i.category, qty: round1(i.qty) }))
+      });
+      if (state.history.length > 60) state.history = state.history.slice(0, 60);
+      persist();
+      renderAll();
+      showToast(t(`Shift saved (${fmt(total)} L)`, `تم حفظ الوردية (${fmt(total)} لتر) ✓`));
+    }
+
+    function sendWhatsApp() {
+      const msg = buildReport(state.date, state.staff, state.shift, state.target, state.notes, state.items);
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === tab));
+      document.getElementById("conversionDock").classList.toggle("hidden", tab !== "produce");
+    }
+
+    function openQtyModal(item) {
+      state.editingItemId = item.id;
+      document.getElementById("qtyModalTitle").textContent = item.name;
+      const inp = document.getElementById("exactQtyInput");
+      inp.value = fmt(item.qty);
+      const presets = document.getElementById("qtyPresets");
+      presets.innerHTML = "";
+      [0, 2.5, 5, 10, 15, 20].forEach(v => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-chip";
+        b.textContent = `${fmt(v)} L`;
+        b.onclick = () => { inp.value = fmt(v); };
+        presets.appendChild(b);
+      });
+      document.getElementById("qtyModal").classList.remove("hidden");
+      setTimeout(() => inp.focus(), 80);
+    }
+
+    // Event bindings
+    document.getElementById("langEnBtn").onclick = () => { state.lang = "ENGLISH"; persist(); renderAll(); };
+    document.getElementById("langArBtn").onclick = () => { state.lang = "ARABIC"; persist(); renderAll(); };
+    document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; persist(); renderAll(); };
+    document.getElementById("toastUndo").onclick = () => {
+      if (state.undoFn) state.undoFn();
+      document.getElementById("toast").classList.add("hidden");
+    };
+
+    document.getElementById("dutyDate").onchange = e => { state.date = e.target.value || new Date().toISOString().slice(0, 10); renderAll(); };
+    document.getElementById("staffName").oninput = e => { state.staff = e.target.value; persist(); };
+    document.getElementById("shiftNotes").oninput = e => { state.notes = e.target.value; persist(); };
+    document.getElementById("shiftMorning").onclick = () => { state.shift = "Morning"; persist(); renderAll(); };
+    document.getElementById("shiftNight").onclick = () => { state.shift = "Night"; persist(); renderAll(); };
+
+    document.getElementById("repeatLastBtn").onclick = () => {
+      if (!state.history.length) return;
+      applyItemsToCounter(state.history[0].items);
+      showToast(t(`Loaded items from ${state.history[0].date}`, `تم تحميل عناصر ${state.history[0].date}`));
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      const total = round1(state.items.reduce((s, i) => s + i.qty, 0));
+      if (total <= 0) {
+        showToast(t("All quantities are already 0", "جميع الكميات صفر بالفعل"));
+        return;
+      }
+      const snapshot = structuredClone(state.items);
+      state.items.forEach(i => (i.qty = 0));
+      persist();
+      renderAll();
+      showToast(t("Production reset to 0.0 L", "تمت إعادة تعيين الإنتاج"), () => {
+        state.items = snapshot;
+        persist();
+        renderAll();
+      });
+    };
+
+    document.getElementById("saveBtn").onclick = saveShift;
+    document.getElementById("insightsSaveBtn").onclick = saveShift;
+    document.getElementById("waBtn").onclick = sendWhatsApp;
+    document.getElementById("insightsWaBtn").onclick = sendWhatsApp;
+
+    document.getElementById("copyReportBtn").onclick = async () => {
+      const txt = document.getElementById("reportPreview").textContent;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      showToast(t("Report copied to clipboard", "تم نسخ التقرير ✓"));
+    };
+
+    document.getElementById("shareReportBtn").onclick = async () => {
+      const txt = document.getElementById("reportPreview").textContent;
+      if (navigator.share) {
+        try { await navigator.share({ title: "Palm Metric Report", text: txt }); return; } catch {}
+      }
+      sendWhatsApp();
+    };
+
+    document.getElementById("historySearch").oninput = e => { state.historySearch = e.target.value; renderHistory(); };
+
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const header = "Date,Shift,Staff,Total_Liters,Target_Liters,Notes,Items";
+      const rows = state.history.map(h => {
+        const items = h.items.filter(i => i.qty > 0).map(i => `${i.name}: ${fmt(i.qty)}L`).join(" | ").replace(/"/g, '""');
+        return `"${h.date}","${h.shift}","${(h.staff || "").replace(/"/g, '""')}",${fmt(h.total)},${fmt(h.target || 25)},"${(h.notes || "").replace(/"/g, '""')}","${items}"`;
+      });
+      const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `palm-metric-history-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    };
+
+    document.getElementById("clearHistoryBtn").onclick = () => {
+      if (confirm(t("Clear all saved history?", "مسح السجل بالكامل؟"))) {
+        state.history = [];
+        persist();
+        renderAll();
+        showToast(t("All history cleared", "تم مسح السجل بالكامل"));
+      }
+    };
+
+    // Modals
+    document.getElementById("addBtn").onclick = () => {
+      document.getElementById("newBevName").value = "";
+      const wrap = document.getElementById("newBevCats");
+      wrap.innerHTML = "";
+      CATEGORIES.filter(c => c.id !== "ALL").forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `filter-chip ${state.newCat === c.id ? "active" : ""}`;
+        b.textContent = state.lang === "ARABIC" ? c.ar : c.en;
+        b.onclick = () => {
+          state.newCat = c.id;
+          wrap.querySelectorAll(".filter-chip").forEach((el, idx) => {
+            el.classList.toggle("active", CATEGORIES.filter(x => x.id !== "ALL")[idx].id === c.id);
+          });
+        };
+        wrap.appendChild(b);
+      });
+      document.getElementById("addModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("newBevName").focus(), 80);
+    };
+    document.getElementById("cancelAddModal").onclick = () => document.getElementById("addModal").classList.add("hidden");
+    document.getElementById("confirmAddModal").onclick = () => {
+      const name = document.getElementById("newBevName").value.trim();
+      if (!name) { showToast(t("Enter beverage name", "يرجى إدخال اسم المشروب")); return; }
+      if (state.items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+        showToast(t("Beverage already exists", "هذا المشروب موجود بالفعل")); return;
+      }
+      state.items.push({ id: "custom_" + Date.now(), name, category: state.newCat, qty: 0 });
+      persist();
+      renderAll();
+      document.getElementById("addModal").classList.add("hidden");
+      showToast(t(`"${name}" added`, `تمت إضافة "${name}"`));
+    };
+
+    document.getElementById("cancelQtyModal").onclick = () => document.getElementById("qtyModal").classList.add("hidden");
+    document.getElementById("confirmQtyModal").onclick = () => {
+      const it = state.items.find(i => i.id === state.editingItemId);
+      if (it) {
+        it.qty = round1(parseFloat(document.getElementById("exactQtyInput").value));
+        persist();
+        renderAll();
+      }
+      document.getElementById("qtyModal").classList.add("hidden");
+    };
+
+    document.getElementById("editTargetBtn").onclick = () => {
+      const inp = document.getElementById("targetInput");
+      inp.value = fmt(state.target);
+      const presets = document.getElementById("targetPresets");
+      presets.innerHTML = "";
+      [15, 25, 40, 60].forEach(v => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-chip";
+        b.textContent = `${fmt(v)} L`;
+        b.onclick = () => { inp.value = fmt(v); };
+        presets.appendChild(b);
+      });
+      document.getElementById("targetModal").classList.remove("hidden");
+    };
+    document.getElementById("cancelTargetModal").onclick = () => document.getElementById("targetModal").classList.add("hidden");
+    document.getElementById("confirmTargetModal").onclick = () => {
+      const val = Math.max(1, round1(parseFloat(document.getElementById("targetInput").value) || state.target));
+      state.target = val;
+      persist();
+      renderAll();
+      document.getElementById("targetModal").classList.add("hidden");
+      showToast(t(`Shift target updated to ${fmt(val)} L`, `تم تحديث هدف الوردية إلى ${fmt(val)} لتر`));
+    };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
