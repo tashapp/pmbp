@@ -3,7 +3,6 @@ package com.example.data.local
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -18,7 +17,6 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 data class UserPreferences(
     val staffName: String = "",
     val shift: ShiftType = ShiftType.MORNING,
-    val targetLiters: Double = 25.0,
     val shiftNotes: String = "",
     val languageMode: LanguageMode = LanguageMode.ENGLISH,
     val themeMode: ThemeMode = ThemeMode.LIGHT
@@ -29,7 +27,6 @@ class UserPreferencesRepository(private val context: Context) {
     private object Keys {
         val STAFF_NAME = stringPreferencesKey("palm_staff")
         val SHIFT = stringPreferencesKey("palm_shift")
-        val TARGET_LITERS = doublePreferencesKey("palm_target_liters")
         val SHIFT_NOTES = stringPreferencesKey("palm_shift_notes")
         val LANGUAGE_MODE = stringPreferencesKey("palm_language_mode")
         val THEME_MODE = stringPreferencesKey("palm_theme_mode")
@@ -39,7 +36,6 @@ class UserPreferencesRepository(private val context: Context) {
         UserPreferences(
             staffName = prefs[Keys.STAFF_NAME] ?: "",
             shift = ShiftType.fromValue(prefs[Keys.SHIFT] ?: ShiftType.MORNING.apiValue),
-            targetLiters = prefs[Keys.TARGET_LITERS] ?: 25.0,
             shiftNotes = prefs[Keys.SHIFT_NOTES] ?: "",
             languageMode = prefs[Keys.LANGUAGE_MODE]?.let { name ->
                 LanguageMode.entries.firstOrNull { it.name == name }
@@ -56,10 +52,6 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setShift(shift: ShiftType) {
         context.dataStore.edit { it[Keys.SHIFT] = shift.apiValue }
-    }
-
-    suspend fun setTargetLiters(target: Double) {
-        context.dataStore.edit { it[Keys.TARGET_LITERS] = target.coerceAtLeast(1.0) }
     }
 
     suspend fun setShiftNotes(notes: String) {

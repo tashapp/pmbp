@@ -1,8 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -33,7 +31,6 @@ import androidx.compose.material.icons.outlined.LocalCafe
 import androidx.compose.material.icons.outlined.LocalDrink
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.Replay
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -42,7 +39,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -248,24 +244,14 @@ fun PalmMetricTopBar(
 }
 
 @Composable
-fun ShiftTargetHeroCard(
+fun ShiftOutputHeroCard(
     totalLiters: Double,
-    targetLiters: Double,
-    targetPercent: Int,
     activeSkuCount: Int,
     hasHistory: Boolean,
     languageMode: LanguageMode,
-    onEditTarget: () -> Unit,
     onLoadLastShift: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val animatedProgress by animateFloatAsState(
-        targetValue = if (targetLiters > 0) (totalLiters / targetLiters).toFloat().coerceIn(0f, 1f) else 0f,
-        animationSpec = tween(durationMillis = 500),
-        label = "targetProgress"
-    )
-    val goalReached = totalLiters >= targetLiters && targetLiters > 0
-
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -315,144 +301,68 @@ fun ShiftTargetHeroCard(
             .padding(20.dp)
     ) {
         Column {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Surface(
-                        shape = CircleShape,
-                        color = PalmCrema.copy(alpha = 0.22f),
-                        border = BorderStroke(1.dp, PalmCremaBright.copy(alpha = 0.4f))
-                    ) {
-                        Text(
-                            text = languageMode.pick("LIVE SHIFT OUTPUT", "إنتاج الوردية المباشر"),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = PalmCremaBright,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(
-                            text = formatLiters(totalLiters),
-                            style = MetricHeroStyle,
-                            color = PalmCremaBright,
-                            modifier = Modifier.testTag("hero_total_liters")
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = languageMode.pick("LITERS", "لتر"),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = PalmCremaBright,
-                            modifier = Modifier.padding(bottom = 5.dp)
-                        )
-                    }
-                }
-
-                // Engaging Radial Goal Ring
-                Box(
-                    modifier = Modifier.size(72.dp),
-                    contentAlignment = Alignment.Center
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Surface(
+                    shape = CircleShape,
+                    color = PalmCrema.copy(alpha = 0.22f),
+                    border = BorderStroke(1.dp, PalmCremaBright.copy(alpha = 0.4f))
                 ) {
-                    Canvas(modifier = Modifier.size(66.dp)) {
-                        val stroke = 6.dp.toPx()
-                        drawArc(
-                            color = Color.White.copy(alpha = 0.16f),
-                            startAngle = 0f,
-                            sweepAngle = 360f,
-                            useCenter = false,
-                            style = Stroke(width = stroke)
-                        )
-                        drawArc(
-                            color = if (goalReached) Color(0xFF7BE8A6) else PalmCremaBright,
-                            startAngle = -90f,
-                            sweepAngle = 360f * animatedProgress,
-                            useCenter = false,
-                            style = Stroke(width = stroke, cap = StrokeCap.Round)
-                        )
-                    }
                     Text(
-                        text = "${targetPercent.coerceAtMost(999)}%",
-                        style = MetricMediumStyle,
-                        color = if (goalReached) Color(0xFF9DF5BE) else Color.White
+                        text = languageMode.pick("LIVE SHIFT OUTPUT", "إنتاج الوردية المباشر"),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = PalmCremaBright,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = formatLiters(totalLiters),
+                        style = MetricHeroStyle,
+                        color = PalmCremaBright,
+                        modifier = Modifier.testTag("hero_total_liters")
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = languageMode.pick("LITERS", "لتر"),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = PalmCremaBright,
+                        modifier = Modifier.padding(bottom = 5.dp)
                     )
                 }
             }
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            LinearProgressIndicator(
-                progress = { animatedProgress },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(7.dp)
-                    .clip(CircleShape),
-                color = if (goalReached) Color(0xFF7BE8A6) else PalmCremaBright,
-                trackColor = Color.White.copy(alpha = 0.15f),
-                strokeCap = StrokeCap.Round
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val statusLabel = when {
-                    goalReached -> languageMode.pick("Goal reached!", "تم تحقيق الهدف!")
-                    totalLiters > 0 -> languageMode.pick(
+                val statusLabel = if (totalLiters > 0) {
+                    languageMode.pick(
                         "$activeSkuCount active items",
                         "$activeSkuCount أصناف نشطة"
                     )
-                    else -> languageMode.pick("Ready to log production", "جاهز لتسجيل الإنتاج")
+                } else {
+                    languageMode.pick("Ready to log production", "جاهز لتسجيل الإنتاج")
                 }
                 Text(
                     text = statusLabel,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (goalReached) Color(0xFF9DF5BE) else Color(0xFFD6E8DD),
+                    color = Color(0xFFD6E8DD),
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (hasHistory) {
-                        Surface(
-                            onClick = onLoadLastShift,
-                            shape = RoundedCornerShape(10.dp),
-                            color = PalmCrema.copy(alpha = 0.24f),
-                            border = BorderStroke(1.dp, PalmCremaBright.copy(alpha = 0.45f)),
-                            modifier = Modifier.testTag("repeat_last_shift_chip")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Replay,
-                                    contentDescription = null,
-                                    tint = PalmCremaBright,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                                Text(
-                                    text = languageMode.pick("Repeat Last", "تكرار السابق"),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = PalmCremaBright
-                                )
-                            }
-                        }
-                    }
-
+                if (hasHistory) {
                     Surface(
-                        onClick = onEditTarget,
+                        onClick = onLoadLastShift,
                         shape = RoundedCornerShape(10.dp),
-                        color = Color.White.copy(alpha = 0.14f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
-                        modifier = Modifier.testTag("edit_target_button")
+                        color = PalmCrema.copy(alpha = 0.24f),
+                        border = BorderStroke(1.dp, PalmCremaBright.copy(alpha = 0.45f)),
+                        modifier = Modifier.testTag("repeat_last_shift_chip")
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -460,15 +370,15 @@ fun ShiftTargetHeroCard(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Tune,
-                                contentDescription = "Edit shift target",
-                                tint = Color.White,
+                                imageVector = Icons.Outlined.Replay,
+                                contentDescription = null,
+                                tint = PalmCremaBright,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = "${formatLiters(targetLiters)} L",
+                                text = languageMode.pick("Repeat Last", "تكرار السابق"),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color.White
+                                color = PalmCremaBright
                             )
                         }
                     }
@@ -774,72 +684,3 @@ fun EditQuantityDialog(
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun EditTargetDialog(
-    currentTarget: Double,
-    languageMode: LanguageMode,
-    onDismiss: () -> Unit,
-    onConfirm: (Double) -> Unit
-) {
-    var input by remember { mutableStateOf(formatLiters(currentTarget)) }
-    val presets = listOf(15.0, 25.0, 40.0, 60.0)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = languageMode.pick("Shift Production Goal", "هدف إنتاج الوردية"),
-                style = MaterialTheme.typography.titleLarge
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(
-                    value = input,
-                    onValueChange = { input = it },
-                    label = { Text(languageMode.pick("Target Liters", "الهدف باللتر")) },
-                    suffix = { Text(languageMode.pick("L", "لتر")) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Decimal,
-                        imeAction = ImeAction.Done
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("edit_target_input")
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    presets.forEach { preset ->
-                        OutlinedButton(
-                            onClick = { input = formatLiters(preset) },
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.outlinedButtonColors()
-                        ) {
-                            Text("${formatLiters(preset)} L", style = MaterialTheme.typography.labelMedium)
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val parsed = input.toDoubleOrNull() ?: currentTarget
-                    onConfirm(parsed.coerceAtLeast(1.0))
-                },
-                modifier = Modifier.testTag("confirm_edit_target_button")
-            ) {
-                Text(languageMode.pick("Save Target", "حفظ الهدف"))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(languageMode.pick("Cancel", "إلغاء"))
-            }
-        }
-    )
-}

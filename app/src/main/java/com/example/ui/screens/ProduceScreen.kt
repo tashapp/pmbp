@@ -79,8 +79,7 @@ import com.example.data.model.formatLiters
 import com.example.data.model.pick
 import com.example.ui.components.AddBeverageDialog
 import com.example.ui.components.EditQuantityDialog
-import com.example.ui.components.EditTargetDialog
-import com.example.ui.components.ShiftTargetHeroCard
+import com.example.ui.components.ShiftOutputHeroCard
 import com.example.ui.components.categoryColor
 import com.example.ui.components.categoryIcon
 import com.example.ui.components.shiftIcon
@@ -105,7 +104,6 @@ fun ProduceScreen(
     onAddBeverage: (String, BeverageCategory) -> Unit,
     onDeleteBeverage: (BeverageEntity) -> Unit,
     onUpdateNotes: (String) -> Unit,
-    onUpdateTarget: (Double) -> Unit,
     onLoadLastShift: () -> Unit,
     onSaveShift: () -> Unit,
     onSendWhatsApp: () -> Unit,
@@ -117,7 +115,6 @@ fun ProduceScreen(
 
     var showDatePicker by remember { mutableStateOf(false) }
     var showAddDialog by remember { mutableStateOf(false) }
-    var showTargetDialog by remember { mutableStateOf(false) }
     var editingBeverage by remember { mutableStateOf<BeverageEntity?>(null) }
 
     Column(
@@ -133,14 +130,11 @@ fun ProduceScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "hero_card") {
-                ShiftTargetHeroCard(
+                ShiftOutputHeroCard(
                     totalLiters = state.totalLiters,
-                    targetLiters = state.preferences.targetLiters,
-                    targetPercent = state.targetPercent,
                     activeSkuCount = state.activeSkuCount,
                     hasHistory = state.history.isNotEmpty(),
                     languageMode = lang,
-                    onEditTarget = { showTargetDialog = true },
                     onLoadLastShift = {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onLoadLastShift()
@@ -451,17 +445,6 @@ fun ProduceScreen(
         )
     }
 
-    if (showTargetDialog) {
-        EditTargetDialog(
-            currentTarget = state.preferences.targetLiters,
-            languageMode = lang,
-            onDismiss = { showTargetDialog = false },
-            onConfirm = { target ->
-                onUpdateTarget(target)
-                showTargetDialog = false
-            }
-        )
-    }
 
     editingBeverage?.let { item ->
         EditQuantityDialog(

@@ -301,7 +301,6 @@ private fun PalmMetricApp(viewModel: PalmMetricViewModel) {
                                     onAddBeverage = viewModel::addBeverage,
                                     onDeleteBeverage = viewModel::deleteBeverage,
                                     onUpdateNotes = viewModel::updateShiftNotes,
-                                    onUpdateTarget = viewModel::updateTargetLiters,
                                     onLoadLastShift = viewModel::loadLastShiftIntoCounter,
                                     onSaveShift = viewModel::saveCurrentShift,
                                     onSendWhatsApp = viewModel::sendCurrentToWhatsApp,

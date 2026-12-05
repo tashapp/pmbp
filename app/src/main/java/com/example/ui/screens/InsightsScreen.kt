@@ -92,14 +92,14 @@ fun InsightsScreen(
                         KpiMetricCard(
                             title = lang.pick("Total Produced", "إجمالي الإنتاج"),
                             value = "${formatLiters(state.totalLiters)} L",
-                            subtitle = "${state.targetPercent}% ${lang.pick("of goal", "من الهدف")}",
+                            subtitle = "${state.activeSkuCount} ${lang.pick("active items", "أصناف نشطة")}",
                             icon = Icons.Outlined.LocalDrink,
                             modifier = Modifier.weight(1f)
                         )
                         KpiMetricCard(
                             title = lang.pick("vs Last Shift", "مقارنة بالسابق"),
                             value = deltaText,
-                            subtitle = "${state.activeSkuCount} ${lang.pick("active items", "أصناف نشطة")}",
+                            subtitle = "${state.history.size} ${lang.pick("saved shifts", "ورديات محفوظة")}",
                             icon = Icons.AutoMirrored.Outlined.TrendingUp,
                             valueColor = when {
                                 (state.previousShiftDelta ?: 0.0) > 0 -> PalmSuccess

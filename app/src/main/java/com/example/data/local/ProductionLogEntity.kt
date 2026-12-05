@@ -13,7 +13,6 @@ data class ProductionLogEntity(
     val staffName: String,
     val shift: String,
     val totalLiters: Double,
-    val targetLiters: Double,
     val notes: String = "",
     val itemsJson: String,
     val savedAtMillis: Long = System.currentTimeMillis()

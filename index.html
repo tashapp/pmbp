@@ -258,40 +258,6 @@
       color: rgba(245, 231, 202, 0.85);
     }
 
-    .radial-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .radial-wrap svg { transform: rotate(-90deg); width: 72px; height: 72px; }
-    .radial-pct {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .hero-progress-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-      margin: 14px 0 12px;
-    }
-    .hero-progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--cream);
-      transition: width 0.35s ease, background 0.3s ease;
-    }
-    .hero-progress-fill.done { background: #7BE8A6; }
-
     .hero-footer {
       display: flex;
       justify-content: space-between;
@@ -887,7 +853,7 @@
         <div class="hero-card">
           <div class="hero-glow"></div>
           <div class="hero-ring-deco"></div>
-          <div class="hero-top">
+          <div class="hero-top" style="margin-bottom:14px;">
             <div>
               <span class="hero-badge" id="heroBadge">LIVE SHIFT OUTPUT</span>
               <div class="hero-metric">
@@ -895,24 +861,12 @@
                 <span class="hero-unit" id="heroUnit">LITERS</span>
               </div>
             </div>
-            <div class="radial-wrap">
-              <svg viewBox="0 0 72 72">
-                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"></circle>
-                <circle id="heroCircle" cx="36" cy="36" r="29" fill="none" stroke="#F5E7CA" stroke-width="6" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"></circle>
-              </svg>
-              <span class="radial-pct" id="heroPct">0%</span>
-            </div>
-          </div>
-
-          <div class="hero-progress-track">
-            <div class="hero-progress-fill" id="heroBar" style="width: 0%;"></div>
           </div>
 
           <div class="hero-footer">
             <span class="hero-status" id="heroStatus">Ready to log production</span>
             <div class="hero-actions">
               <button class="hero-chip gold" id="repeatLastBtn" type="button" style="display:none;">↺ <span id="repeatLastLbl">Repeat Last</span></button>
-              <button class="hero-chip" id="editTargetBtn" type="button">⚙ <span id="targetChipLbl">25.0 L</span></button>
             </div>
           </div>
         </div>
@@ -963,12 +917,12 @@
           <div class="kpi-card">
             <div class="kpi-label" id="kpiTotalLbl">Total Produced</div>
             <div class="kpi-val" id="kpiTotalVal">0.0 L</div>
-            <div class="kpi-sub" id="kpiTotalSub">0% of goal</div>
+            <div class="kpi-sub" id="kpiTotalSub">0 active items</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label" id="kpiDeltaLbl">vs Last Shift</div>
             <div class="kpi-val" id="kpiDeltaVal">—</div>
-            <div class="kpi-sub" id="kpiDeltaSub">0 active items</div>
+            <div class="kpi-sub" id="kpiDeltaSub">0 saved shifts</div>
           </div>
         </div>
 
@@ -1076,19 +1030,6 @@
     </div>
   </div>
 
-  <!-- Edit Target Modal -->
-  <div class="modal-backdrop hidden" id="targetModal">
-    <div class="modal-box">
-      <h3 id="targetModalTitle">Shift Production Goal</h3>
-      <input type="number" id="targetInput" min="1" step="1" />
-      <div class="preset-grid" id="targetPresets"></div>
-      <div class="btn-row">
-        <button class="btn-outline" id="cancelTargetModal" type="button">Cancel</button>
-        <button class="cta-whatsapp" id="confirmTargetModal" type="button" style="flex:1;">Save Target</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast hidden" id="toast">
     <span id="toastMsg"></span>
     <button class="toast-undo" id="toastUndo" type="button" style="display:none;">Undo</button>
@@ -1119,7 +1060,6 @@
       shift: localStorage.getItem("palm_shift") === "Night" ? "Night" : "Morning",
       staff: localStorage.getItem("palm_staff") || "",
       notes: localStorage.getItem("palm_notes") || "",
-      target: parseFloat(localStorage.getItem("palm_target")) || 25.0,
       date: new Date().toISOString().slice(0, 10),
       catFilter: "ALL",
       historyFilter: "ALL",
@@ -1148,12 +1088,12 @@
     const esc = s => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
 
     function persist() {
+      localStorage.removeItem("palm_target");
       localStorage.setItem("palm_lang", state.lang);
       localStorage.setItem("palm_theme", state.theme);
       localStorage.setItem("palm_shift", state.shift);
       localStorage.setItem("palm_staff", state.staff);
       localStorage.setItem("palm_notes", state.notes);
-      localStorage.setItem("palm_target", String(state.target));
       localStorage.setItem("palm_items_v2", JSON.stringify(state.items));
       localStorage.setItem("palm_history_v2", JSON.stringify(state.history));
     }
@@ -1226,15 +1166,11 @@
       document.getElementById("confirmAddModal").textContent = t("Add", "إضافة");
       document.getElementById("cancelQtyModal").textContent = t("Cancel", "إلغاء");
       document.getElementById("confirmQtyModal").textContent = t("Apply", "تطبيق");
-      document.getElementById("targetModalTitle").textContent = t("Shift Production Goal", "هدف إنتاج الوردية");
-      document.getElementById("cancelTargetModal").textContent = t("Cancel", "إلغاء");
-      document.getElementById("confirmTargetModal").textContent = t("Save Target", "حفظ الهدف");
     }
 
-    function buildReport(date, staff, shift, target, notes, items) {
+    function buildReport(date, staff, shift, notes, items) {
       const active = items.filter(it => it.qty > 0);
       const total = round1(active.reduce((s, it) => s + it.qty, 0));
-      const pct = target > 0 ? Math.round((total / target) * 100) : 0;
       const staffStr = (staff || "").trim() || "—";
 
       if (state.lang === "ARABIC") {
@@ -1243,14 +1179,14 @@
           ? active.map(it => `• ${it.name}: ${fmt(it.qty)} لتر`).join("\n")
           : "• لا يوجد إنتاج مسجل";
         const noteBlock = notes.trim() ? `\n📝 *ملاحظات:* ${notes.trim()}\n` : "";
-        return `🌿 *Palm Metric – تقرير إنتاج المشروبات*\n\n📅 التاريخ: ${date}\n👤 الموظف: ${staffStr}\n🕐 الوردية: ${shiftAr}\n🎯 الهدف: ${fmt(target)} لتر (${pct}% متحقق)\n\n📦 *تفاصيل الإنتاج:*\n${lines}\n${noteBlock}\n✅ *الإجمالي: ${fmt(total)} لتر*\n\n_تم الإنشاء بواسطة تطبيق Palm Metric_`;
+        return `🌿 *Palm Metric – تقرير إنتاج المشروبات*\n\n📅 التاريخ: ${date}\n👤 الموظف: ${staffStr}\n🕐 الوردية: ${shiftAr}\n\n📦 *تفاصيل الإنتاج:*\n${lines}\n${noteBlock}\n✅ *الإجمالي: ${fmt(total)} لتر*`;
       }
 
       const lines = active.length
         ? active.map(it => `• ${it.name}: ${fmt(it.qty)} L`).join("\n")
         : "• No production logged";
       const noteBlock = notes.trim() ? `\n📝 *Note:* ${notes.trim()}\n` : "";
-      return `🌿 *Palm Metric – Beverage Production Report*\n\n📅 Date: ${date}\n👤 Staff: ${staffStr}\n🕐 Shift: ${shift}\n🎯 Target: ${fmt(target)} L (${pct}% achieved)\n\n📦 *Production Breakdown:*\n${lines}\n${noteBlock}\n✅ *Total: ${fmt(total)} Liters*\n\n_Generated by Palm Metric App_`;
+      return `🌿 *Palm Metric – Beverage Production Report*\n\n📅 Date: ${date}\n👤 Staff: ${staffStr}\n🕐 Shift: ${shift}\n\n📦 *Production Breakdown:*\n${lines}\n${noteBlock}\n✅ *Total: ${fmt(total)} Liters*`;
     }
 
     function renderAll() {
@@ -1258,28 +1194,14 @@
 
       const total = round1(state.items.reduce((s, it) => s + it.qty, 0));
       const activeCount = state.items.filter(it => it.qty > 0).length;
-      const pct = state.target > 0 ? Math.round((total / state.target) * 100) : 0;
-      const clampedRatio = state.target > 0 ? Math.min(1, total / state.target) : 0;
-      const goalReached = total >= state.target && state.target > 0;
 
       // Hero
       document.getElementById("heroTotal").textContent = fmt(total);
-      document.getElementById("heroPct").textContent = `${Math.min(pct, 999)}%`;
-      const circ = 182.2;
-      const circle = document.getElementById("heroCircle");
-      circle.style.strokeDashoffset = String(circ * (1 - clampedRatio));
-      circle.style.stroke = goalReached ? "#7BE8A6" : "#F5E7CA";
-      const bar = document.getElementById("heroBar");
-      bar.style.width = `${clampedRatio * 100}%`;
-      bar.classList.toggle("done", goalReached);
-      document.getElementById("targetChipLbl").textContent = `${fmt(state.target)} L`;
       document.getElementById("repeatLastBtn").style.display = state.history.length ? "inline-flex" : "none";
 
-      document.getElementById("heroStatus").textContent = goalReached
-        ? t("Goal reached!", "تم تحقيق الهدف!")
-        : total > 0
-          ? t(`${activeCount} active items`, `${activeCount} أصناف نشطة`)
-          : t("Ready to log production", "جاهز لتسجيل الإنتاج");
+      document.getElementById("heroStatus").textContent = total > 0
+        ? t(`${activeCount} active items`, `${activeCount} أصناف نشطة`)
+        : t("Ready to log production", "جاهز لتسجيل الإنتاج");
 
       // Duty fields
       document.getElementById("dutyDate").value = state.date;
@@ -1363,7 +1285,7 @@
 
       // Insights
       document.getElementById("kpiTotalVal").textContent = `${fmt(total)} L`;
-      document.getElementById("kpiTotalSub").textContent = `${pct}% ${t("of goal", "من الهدف")}`;
+      document.getElementById("kpiTotalSub").textContent = `${activeCount} ${t("active items", "أصناف نشطة")}`;
       const latest = state.history[0];
       const delta = latest ? round1(total - latest.total) : null;
       const deltaEl = document.getElementById("kpiDeltaVal");
@@ -1375,7 +1297,7 @@
         deltaEl.textContent = "—";
         deltaEl.style.color = "var(--ink)";
       }
-      document.getElementById("kpiDeltaSub").textContent = `${activeCount} ${t("active items", "أصناف نشطة")}`;
+      document.getElementById("kpiDeltaSub").textContent = `${state.history.length} ${t("saved shifts", "ورديات محفوظة")}`;
 
       const topBev = state.items.filter(i => i.qty > 0).sort((a, b) => b.qty - a.qty)[0];
       const topCard = document.getElementById("topBeverageCard");
@@ -1391,7 +1313,7 @@
 
       document.getElementById("previewDate").textContent = state.date;
       document.getElementById("reportPreview").textContent = buildReport(
-        state.date, state.staff, state.shift, state.target, state.notes, state.items
+        state.date, state.staff, state.shift, state.notes, state.items
       );
 
       // History
@@ -1526,7 +1448,7 @@
           showToast(t(`Copied ${log.date} shift to counter`, `تم نسخ وردية ${log.date} إلى العداد`));
         };
         card.querySelector(".wa-hist-btn").onclick = () => {
-          const msg = buildReport(log.date, log.staff, log.shift, log.target || 25, log.notes || "", log.items);
+          const msg = buildReport(log.date, log.staff, log.shift, log.notes || "", log.items);
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
         };
         list.appendChild(card);
@@ -1583,7 +1505,6 @@
         staff: state.staff.trim(),
         shift: state.shift,
         total,
-        target: state.target,
         notes: state.notes.trim(),
         items: state.items.map(i => ({ name: i.name, category: i.category, qty: round1(i.qty) }))
       });
@@ -1594,7 +1515,7 @@
     }
 
     function sendWhatsApp() {
-      const msg = buildReport(state.date, state.staff, state.shift, state.target, state.notes, state.items);
+      const msg = buildReport(state.date, state.staff, state.shift, state.notes, state.items);
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -1684,10 +1605,10 @@
     document.getElementById("historySearch").oninput = e => { state.historySearch = e.target.value; renderHistory(); };
 
     document.getElementById("exportCsvBtn").onclick = () => {
-      const header = "Date,Shift,Staff,Total_Liters,Target_Liters,Notes,Items";
+      const header = "Date,Shift,Staff,Total_Liters,Notes,Items";
       const rows = state.history.map(h => {
         const items = h.items.filter(i => i.qty > 0).map(i => `${i.name}: ${fmt(i.qty)}L`).join(" | ").replace(/"/g, '""');
-        return `"${h.date}","${h.shift}","${(h.staff || "").replace(/"/g, '""')}",${fmt(h.total)},${fmt(h.target || 25)},"${(h.notes || "").replace(/"/g, '""')}","${items}"`;
+        return `"${h.date}","${h.shift}","${(h.staff || "").replace(/"/g, '""')}",${fmt(h.total)},"${(h.notes || "").replace(/"/g, '""')}","${items}"`;
       });
       const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -1749,31 +1670,6 @@
         renderAll();
       }
       document.getElementById("qtyModal").classList.add("hidden");
-    };
-
-    document.getElementById("editTargetBtn").onclick = () => {
-      const inp = document.getElementById("targetInput");
-      inp.value = fmt(state.target);
-      const presets = document.getElementById("targetPresets");
-      presets.innerHTML = "";
-      [15, 25, 40, 60].forEach(v => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "filter-chip";
-        b.textContent = `${fmt(v)} L`;
-        b.onclick = () => { inp.value = fmt(v); };
-        presets.appendChild(b);
-      });
-      document.getElementById("targetModal").classList.remove("hidden");
-    };
-    document.getElementById("cancelTargetModal").onclick = () => document.getElementById("targetModal").classList.add("hidden");
-    document.getElementById("confirmTargetModal").onclick = () => {
-      const val = Math.max(1, round1(parseFloat(document.getElementById("targetInput").value) || state.target));
-      state.target = val;
-      persist();
-      renderAll();
-      document.getElementById("targetModal").classList.add("hidden");
-      showToast(t(`Shift target updated to ${fmt(val)} L`, `تم تحديث هدف الوردية إلى ${fmt(val)} لتر`));
     };
 
     document.querySelectorAll(".nav-item").forEach(btn => {

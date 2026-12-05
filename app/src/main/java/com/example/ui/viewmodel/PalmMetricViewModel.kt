@@ -51,16 +51,6 @@ data class PalmMetricUiState(
     val activeSkuCount: Int
         get() = beverages.count { it.qty > 0.0 }
 
-    val targetProgress: Float
-        get() = if (preferences.targetLiters > 0.0) {
-            (totalLiters / preferences.targetLiters).toFloat().coerceIn(0f, 1.5f)
-        } else 0f
-
-    val targetPercent: Int
-        get() = if (preferences.targetLiters > 0.0) {
-            ((totalLiters / preferences.targetLiters) * 100).toInt()
-        } else 0
-
     val topBeverage: BeverageEntity?
         get() = beverages.filter { it.qty > 0.0 }.maxByOrNull { it.qty }
 
@@ -183,20 +173,6 @@ class PalmMetricViewModel(
         }
     }
 
-    fun updateTargetLiters(target: Double) {
-        viewModelScope.launch {
-            repository.setTargetLiters(target)
-            val lang = uiState.value.preferences.languageMode
-            _events.emit(
-                PalmUiEvent.ShowMessage(
-                    lang.pick(
-                        "Shift target updated to ${formatLiters(target)} L",
-                        "تم تحديث هدف الوردية إلى ${formatLiters(target)} لتر"
-                    )
-                )
-            )
-        }
-    }
 
     fun setLanguageMode(mode: LanguageMode) {
         viewModelScope.launch {
@@ -308,7 +284,6 @@ class PalmMetricViewModel(
                 date = state.selectedDate,
                 staffName = state.preferences.staffName,
                 shift = state.preferences.shift,
-                targetLiters = state.preferences.targetLiters,
                 notes = state.preferences.shiftNotes,
                 beverages = state.beverages
             )
@@ -361,7 +336,6 @@ class PalmMetricViewModel(
                 date = log.date,
                 staffName = log.staffName,
                 shift = ShiftType.fromValue(log.shift),
-                targetLiters = log.targetLiters,
                 notes = log.notes,
                 items = log.parsedItems(),
                 languageMode = lang
@@ -478,7 +452,6 @@ class PalmMetricViewModel(
             date = state.selectedDate,
             staffName = state.preferences.staffName,
             shift = state.preferences.shift,
-            targetLiters = state.preferences.targetLiters,
             notes = state.preferences.shiftNotes,
             items = items,
             languageMode = state.preferences.languageMode
