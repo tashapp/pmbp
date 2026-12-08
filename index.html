@@ -267,6 +267,7 @@
       flex-wrap: wrap;
     }
     .hero-status { font-size: 0.8rem; font-weight: 600; color: rgba(245, 231, 202, 0.88); }
+    .hero-sub { font-size: 0.7rem; font-weight: 500; color: rgba(245, 231, 202, 0.72); margin-top: 2px; }
     .hero-actions { display: flex; gap: 8px; }
     .hero-chip {
       border-radius: 10px;
@@ -865,7 +866,10 @@
           </div>
 
           <div class="hero-footer">
-            <span class="hero-status" id="heroStatus">Ready to log production</span>
+            <div>
+              <div class="hero-status" id="heroStatus">Ready to log production</div>
+              <div class="hero-sub" id="heroAutoSub">Auto-saves &amp; resets at 00:00</div>
+            </div>
             <div class="hero-actions">
               <button class="hero-chip gold" id="repeatLastBtn" type="button" style="display:none;">↺ <span id="repeatLastLbl">Repeat Last</span></button>
             </div>
@@ -1055,13 +1059,22 @@
 
     const CHART_COLORS = ["#7D4E32", "#223922", "#C5A36A", "#4B704B", "#6B7F62", "#2E7D4F", "#B3945E"];
 
+    function getLocalTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     let state = {
       lang: localStorage.getItem("palm_lang") === "ARABIC" ? "ARABIC" : "ENGLISH",
       theme: localStorage.getItem("palm_theme") === "dark" ? "dark" : "light",
       shift: localStorage.getItem("palm_shift") === "Night" ? "Night" : "Morning",
       staff: localStorage.getItem("palm_staff") || "",
       notes: localStorage.getItem("palm_notes") || "",
-      date: new Date().toISOString().slice(0, 10),
+      activeDate: localStorage.getItem("palm_active_date") || "",
+      date: localStorage.getItem("palm_selected_date") || getLocalTodayIso(),
       catFilter: "ALL",
       historyFilter: "ALL",
       historySearch: "",
@@ -1095,6 +1108,8 @@
       localStorage.setItem("palm_shift", state.shift);
       localStorage.setItem("palm_staff", state.staff);
       localStorage.setItem("palm_notes", state.notes);
+      localStorage.setItem("palm_active_date", state.activeDate);
+      localStorage.setItem("palm_selected_date", state.date);
       localStorage.setItem("palm_items_v2", JSON.stringify(state.items));
       localStorage.setItem("palm_history_v2", JSON.stringify(state.history));
     }
@@ -1128,6 +1143,7 @@
       document.getElementById("brandSubtitle").textContent = t("Beverage Production Suite", "إدارة إنتاج المشروبات");
       document.getElementById("heroBadge").textContent = t("LIVE SHIFT OUTPUT", "إنتاج الوردية المباشر");
       document.getElementById("heroUnit").textContent = t("LITERS", "لتر");
+      document.getElementById("heroAutoSub").textContent = t("Auto-saves & resets at 00:00", "حفظ وتصفير تلقائي عند 00:00");
       document.getElementById("repeatLastLbl").textContent = t("Repeat Last", "تكرار السابق");
       document.getElementById("lblDate").textContent = t("Date", "التاريخ");
       document.getElementById("lblStaff").textContent = t("Staff", "الموظف");
@@ -1555,7 +1571,11 @@
       document.getElementById("toast").classList.add("hidden");
     };
 
-    document.getElementById("dutyDate").onchange = e => { state.date = e.target.value || new Date().toISOString().slice(0, 10); renderAll(); };
+    document.getElementById("dutyDate").onchange = e => {
+      state.date = e.target.value || getLocalTodayIso();
+      persist();
+      renderAll();
+    };
     document.getElementById("staffName").oninput = e => { state.staff = e.target.value; persist(); };
     document.getElementById("shiftNotes").oninput = e => { state.notes = e.target.value; persist(); };
     document.getElementById("shiftMorning").onclick = () => { state.shift = "Morning"; persist(); renderAll(); };
@@ -1614,7 +1634,7 @@
       const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `palm-metric-history-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `palm-metric-history-${getLocalTodayIso()}.csv`;
       a.click();
     };
 
@@ -1677,7 +1697,93 @@
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
+    let midnightTimer = null;
+
+    function checkMidnightRollover(shouldRender = true) {
+      const today = getLocalTodayIso();
+      if (!state.activeDate) {
+        state.activeDate = today;
+        if (!state.date) state.date = today;
+        persist();
+        return false;
+      }
+
+      if (state.activeDate < today) {
+        const recordDate = state.date || state.activeDate;
+        const total = round1(state.items.reduce((s, i) => s + i.qty, 0));
+
+        if (total > 0) {
+          const top = state.history[0];
+          const alreadySaved = top &&
+            top.date === recordDate &&
+            top.shift === state.shift &&
+            round1(top.total) === total &&
+            (top.staff || "") === state.staff.trim();
+
+          if (!alreadySaved) {
+            state.history.unshift({
+              id: Date.now(),
+              date: recordDate,
+              staff: state.staff.trim(),
+              shift: state.shift,
+              total,
+              notes: state.notes.trim(),
+              items: state.items.map(i => ({ name: i.name, category: i.category, qty: round1(i.qty) }))
+            });
+            if (state.history.length > 60) state.history = state.history.slice(0, 60);
+          }
+
+          state.items.forEach(i => (i.qty = 0));
+          state.notes = "";
+        }
+
+        state.activeDate = today;
+        state.date = today;
+        persist();
+        if (shouldRender) renderAll();
+
+        if (total > 0) {
+          showToast(t(
+            `Midnight auto-saved ${recordDate} (${fmt(total)} L) & reset counts`,
+            `إغلاق منتصف الليل: تم حفظ ${recordDate} (${fmt(total)} لتر) وتصفير العداد`
+          ));
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function scheduleMidnightTimer() {
+      clearTimeout(midnightTimer);
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 2, 0
+      );
+      const ms = Math.max(1000, nextMidnight.getTime() - now.getTime());
+      midnightTimer = setTimeout(() => {
+        checkMidnightRollover(true);
+        scheduleMidnightTimer();
+      }, ms);
+    }
+
+    checkMidnightRollover(false);
     renderAll();
+    scheduleMidnightTimer();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        checkMidnightRollover(true);
+        scheduleMidnightTimer();
+      }
+    });
+    window.addEventListener("focus", () => {
+      checkMidnightRollover(true);
+      scheduleMidnightTimer();
+    });
+    setInterval(() => checkMidnightRollover(true), 60000);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

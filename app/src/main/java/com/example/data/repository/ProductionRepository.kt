@@ -12,12 +12,19 @@ import com.example.data.model.ShiftType
 import com.example.data.model.ThemeMode
 import com.example.data.model.formatLiters
 import com.example.data.model.roundLiters
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class ProductionRepository(
     private val dao: PalmMetricDao,
     private val prefsRepo: UserPreferencesRepository
 ) {
+    private val rolloverMutex = Mutex()
+
     val beveragesFlow: Flow<List<BeverageEntity>> = dao.observeBeverages()
     val historyFlow: Flow<List<ProductionLogEntity>> = dao.observeProductionLogs()
     val preferencesFlow: Flow<UserPreferences> = prefsRepo.preferencesFlow
@@ -147,6 +154,72 @@ class ProductionRepository(
     suspend fun setShiftNotes(notes: String) = prefsRepo.setShiftNotes(notes)
     suspend fun setLanguageMode(mode: LanguageMode) = prefsRepo.setLanguageMode(mode)
     suspend fun setThemeMode(mode: ThemeMode) = prefsRepo.setThemeMode(mode)
+    suspend fun setSelectedDate(date: String) = prefsRepo.setSelectedDate(date)
+
+    suspend fun performMidnightRolloverIfNeeded(
+        nowDate: String = todayLocalIso()
+    ): MidnightRolloverResult = rolloverMutex.withLock {
+        val prefs = prefsRepo.getPreferencesOnce()
+        val activeDate = prefs.activeWorkingDate
+
+        if (activeDate.isBlank()) {
+            prefsRepo.setActiveWorkingDate(nowDate)
+            if (prefs.selectedDate.isBlank()) {
+                prefsRepo.setSelectedDate(nowDate)
+            }
+            return@withLock MidnightRolloverResult.NoOp
+        }
+
+        if (activeDate < nowDate) {
+            val recordDate = prefs.selectedDate.ifBlank { activeDate }
+            val beverages = dao.getBeveragesOnce()
+            val activeItems = beverages.map {
+                ProductionLogItem(name = it.name, category = it.category, qty = roundLiters(it.qty))
+            }
+            val total = roundLiters(activeItems.sumOf { it.qty })
+            var savedRecord = false
+
+            if (total > 0.0) {
+                val latest = dao.getLatestProductionLog()
+                val alreadySaved = latest != null &&
+                    latest.date == recordDate &&
+                    latest.shift == prefs.shift.apiValue &&
+                    roundLiters(latest.totalLiters) == total &&
+                    latest.staffName == prefs.staffName.trim()
+
+                if (!alreadySaved) {
+                    dao.insertProductionLog(
+                        ProductionLogEntity(
+                            date = recordDate,
+                            staffName = prefs.staffName.trim(),
+                            shift = prefs.shift.apiValue,
+                            totalLiters = total,
+                            notes = prefs.shiftNotes.trim(),
+                            itemsJson = ProductionLogEntity.encodeItems(activeItems)
+                        )
+                    )
+                }
+                savedRecord = true
+                dao.resetAllQuantities()
+                prefsRepo.setShiftNotes("")
+            }
+
+            prefsRepo.setActiveWorkingDate(nowDate)
+            prefsRepo.setSelectedDate(nowDate)
+
+            return@withLock MidnightRolloverResult.RolledOver(
+                savedDate = recordDate,
+                newDate = nowDate,
+                savedLiters = total,
+                hadItemsToSave = savedRecord
+            )
+        }
+
+        MidnightRolloverResult.NoOp
+    }
+
+    private fun todayLocalIso(): String =
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
     fun buildWhatsAppReport(
         date: String,
@@ -263,4 +336,14 @@ sealed interface SaveShiftResult {
     data class Saved(val totalLiters: Double) : SaveShiftResult
     data object EmptyProduction : SaveShiftResult
     data object DuplicateShift : SaveShiftResult
+}
+
+sealed interface MidnightRolloverResult {
+    data object NoOp : MidnightRolloverResult
+    data class RolledOver(
+        val savedDate: String,
+        val newDate: String,
+        val savedLiters: Double,
+        val hadItemsToSave: Boolean
+    ) : MidnightRolloverResult
 }

@@ -347,14 +347,25 @@ fun ShiftOutputHeroCard(
                 } else {
                     languageMode.pick("Ready to log production", "جاهز لتسجيل الإنتاج")
                 }
-                Text(
-                    text = statusLabel,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color(0xFFD6E8DD),
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = statusLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFFD6E8DD),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = languageMode.pick(
+                            "Auto-saves & resets at 00:00",
+                            "حفظ وتصفير تلقائي عند 00:00"
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = PalmCremaBright.copy(alpha = 0.78f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
 
                 if (hasHistory) {
                     Surface(

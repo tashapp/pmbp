@@ -14,18 +14,23 @@ import com.example.data.model.ThemeMode
 import com.example.data.model.formatLiters
 import com.example.data.model.pick
 import com.example.data.model.roundLiters
+import com.example.data.repository.MidnightRolloverResult
 import com.example.data.repository.ProductionRepository
 import com.example.data.repository.SaveShiftResult
+import com.example.data.rollover.MidnightRolloverScheduler
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 data class PalmMetricUiState(
@@ -90,7 +95,6 @@ class PalmMetricViewModel(
     private val repository: ProductionRepository
 ) : ViewModel() {
 
-    private val selectedDateFlow = MutableStateFlow(currentTodayIso())
     private val selectedCategoryFlow = MutableStateFlow(BeverageCategory.ALL)
     private val historySearchFlow = MutableStateFlow("")
     private val historyShiftFilterFlow = MutableStateFlow<ShiftType?>(null)
@@ -107,7 +111,6 @@ class PalmMetricViewModel(
         repository.beveragesFlow,
         repository.historyFlow,
         repository.preferencesFlow,
-        selectedDateFlow,
         selectedCategoryFlow,
         historySearchFlow,
         historyShiftFilterFlow,
@@ -118,14 +121,13 @@ class PalmMetricViewModel(
         @Suppress("UNCHECKED_CAST")
         val history = values[1] as List<ProductionLogEntity>
         val prefs = values[2] as UserPreferences
-        val date = values[3] as String
-        val category = values[4] as BeverageCategory
-        val query = values[5] as String
-        val shiftFilter = values[6] as ShiftType?
-        val loaded = values[7] as Boolean
+        val category = values[3] as BeverageCategory
+        val query = values[4] as String
+        val shiftFilter = values[5] as ShiftType?
+        val loaded = values[6] as Boolean
 
         PalmMetricUiState(
-            selectedDate = date,
+            selectedDate = prefs.selectedDate.ifBlank { currentTodayIso() },
             selectedCategory = category,
             beverages = beverages,
             history = history,
@@ -143,12 +145,42 @@ class PalmMetricViewModel(
     init {
         viewModelScope.launch {
             repository.ensureDefaultBeveragesSeeded()
+            checkMidnightRolloverInternal()
             isLoadedFlow.value = true
+        }
+        viewModelScope.launch {
+            while (isActive) {
+                delay(MidnightRolloverScheduler.millisUntilNextMidnight())
+                checkMidnightRolloverInternal()
+            }
+        }
+    }
+
+    fun checkMidnightRollover() {
+        viewModelScope.launch {
+            checkMidnightRolloverInternal()
+        }
+    }
+
+    private suspend fun checkMidnightRolloverInternal() {
+        val result = repository.performMidnightRolloverIfNeeded()
+        if (result is MidnightRolloverResult.RolledOver && result.hadItemsToSave) {
+            val lang = repository.preferencesFlow.first().languageMode
+            _events.emit(
+                PalmUiEvent.ShowMessage(
+                    lang.pick(
+                        "Midnight auto-saved ${result.savedDate} (${formatLiters(result.savedLiters)} L) & reset counts",
+                        "إغلاق منتصف الليل: تم حفظ ${result.savedDate} (${formatLiters(result.savedLiters)} لتر) وتصفير العداد"
+                    )
+                )
+            )
         }
     }
 
     fun selectDate(isoDate: String) {
-        selectedDateFlow.value = isoDate
+        viewModelScope.launch {
+            repository.setSelectedDate(isoDate)
+        }
     }
 
     fun selectCategory(category: BeverageCategory) {

@@ -44,6 +44,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -54,6 +55,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -67,6 +71,7 @@ import com.example.data.local.UserPreferencesRepository
 import com.example.data.model.LanguageMode
 import com.example.data.model.pick
 import com.example.data.repository.ProductionRepository
+import com.example.data.rollover.MidnightRolloverScheduler
 import com.example.ui.components.PalmMetricTopBar
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.InsightsScreen
@@ -119,6 +124,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        MidnightRolloverScheduler.scheduleNextMidnight(applicationContext)
 
         val db = AppDatabase.getInstance(applicationContext)
         val prefsRepo = UserPreferencesRepository(applicationContext)
@@ -150,7 +156,19 @@ private fun PalmMetricApp(viewModel: PalmMetricViewModel) {
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val lang = uiState.preferences.languageMode
+
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.checkMidnightRollover()
+                MidnightRolloverScheduler.scheduleNextMidnight(context.applicationContext)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->

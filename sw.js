@@ -1,4 +1,4 @@
-const CACHE_NAME = "palm-metric-v3";
+const CACHE_NAME = "palm-metric-v4";
 const ASSETS = [
   "./",
   "./index.html",

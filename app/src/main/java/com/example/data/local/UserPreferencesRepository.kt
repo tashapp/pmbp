@@ -10,6 +10,7 @@ import com.example.data.model.LanguageMode
 import com.example.data.model.ShiftType
 import com.example.data.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "palm_metric_prefs")
@@ -19,7 +20,9 @@ data class UserPreferences(
     val shift: ShiftType = ShiftType.MORNING,
     val shiftNotes: String = "",
     val languageMode: LanguageMode = LanguageMode.ENGLISH,
-    val themeMode: ThemeMode = ThemeMode.LIGHT
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
+    val activeWorkingDate: String = "",
+    val selectedDate: String = ""
 )
 
 class UserPreferencesRepository(private val context: Context) {
@@ -30,6 +33,8 @@ class UserPreferencesRepository(private val context: Context) {
         val SHIFT_NOTES = stringPreferencesKey("palm_shift_notes")
         val LANGUAGE_MODE = stringPreferencesKey("palm_language_mode")
         val THEME_MODE = stringPreferencesKey("palm_theme_mode")
+        val ACTIVE_WORKING_DATE = stringPreferencesKey("palm_active_date")
+        val SELECTED_DATE = stringPreferencesKey("palm_selected_date")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -42,9 +47,13 @@ class UserPreferencesRepository(private val context: Context) {
             } ?: LanguageMode.ENGLISH,
             themeMode = prefs[Keys.THEME_MODE]?.let { name ->
                 ThemeMode.entries.firstOrNull { it.name == name }
-            } ?: ThemeMode.LIGHT
+            } ?: ThemeMode.LIGHT,
+            activeWorkingDate = prefs[Keys.ACTIVE_WORKING_DATE] ?: "",
+            selectedDate = prefs[Keys.SELECTED_DATE] ?: ""
         )
     }
+
+    suspend fun getPreferencesOnce(): UserPreferences = preferencesFlow.first()
 
     suspend fun setStaffName(name: String) {
         context.dataStore.edit { it[Keys.STAFF_NAME] = name }
@@ -64,5 +73,13 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setThemeMode(mode: ThemeMode) {
         context.dataStore.edit { it[Keys.THEME_MODE] = mode.name }
+    }
+
+    suspend fun setActiveWorkingDate(date: String) {
+        context.dataStore.edit { it[Keys.ACTIVE_WORKING_DATE] = date }
+    }
+
+    suspend fun setSelectedDate(date: String) {
+        context.dataStore.edit { it[Keys.SELECTED_DATE] = date }
     }
 }
